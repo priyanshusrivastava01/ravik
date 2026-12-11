@@ -62,11 +62,22 @@ export const BOOKS_CONFIG: BookConfig[] = [
 interface FannedBooksShowcaseProps {
   onBookSelect?: (book: BookConfig) => void;
   isActive?: boolean;
+  scrollProgress?: number;
 }
+
+const WATERMARKS = [
+  { text: 'RAVI KISHAN', top: '8%', left: '6%', size: 'text-3xl md:text-5xl', opacity: 'opacity-[0.09]', speed: -40 },
+  { text: 'RAVI KISHAN', top: '24%', left: '58%', size: 'text-5xl md:text-7xl', opacity: 'opacity-[0.07]', speed: 55 },
+  { text: 'RAVI KISHAN', top: '44%', left: '12%', size: 'text-7xl md:text-[10vw]', opacity: 'opacity-[0.08]', speed: -70 },
+  { text: 'RAVI KISHAN', top: '68%', left: '48%', size: 'text-4xl md:text-6xl', opacity: 'opacity-[0.09]', speed: 45 },
+  { text: 'RAVI KISHAN', top: '82%', left: '8%', size: 'text-2xl md:text-4xl', opacity: 'opacity-[0.10]', speed: -30 },
+  { text: 'RAVI KISHAN', top: '14%', left: '34%', size: 'text-xl md:text-2xl', opacity: 'opacity-[0.11]', speed: 30 },
+];
 
 export function FannedBooksShowcase({
   onBookSelect,
   isActive = true,
+  scrollProgress = 1,
 }: FannedBooksShowcaseProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
@@ -131,7 +142,23 @@ export function FannedBooksShowcase({
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-4 py-8 select-none"
       style={{ perspective: '1400px' }}
     >
-
+      {/* Multi-Size Scroll-Parallax RAVI KISHAN Watermarks */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        {WATERMARKS.map((wm, i) => (
+          <span
+            key={i}
+            className={`absolute font-black tracking-tighter text-[#181818] uppercase select-none ${wm.size} ${wm.opacity}`}
+            style={{
+              top: wm.top,
+              left: wm.left,
+              transform: `translateY(${(1 - scrollProgress) * wm.speed}px)`,
+              transition: 'transform 120ms linear',
+            }}
+          >
+            {wm.text}
+          </span>
+        ))}
+      </div>
 
       <div
         className="relative flex h-[320px] w-full max-w-4xl items-center justify-center sm:h-[380px] md:h-[420px]"

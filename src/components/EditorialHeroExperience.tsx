@@ -347,7 +347,10 @@ export function EditorialHeroExperience() {
           pointerEvents: showcaseReveal > 0.5 && socialReveal < 0.5 ? 'auto' : 'none',
         }}
       >
-        <FannedBooksShowcase isActive={showcaseReveal > 0.5 && socialReveal < 0.5} />
+        <FannedBooksShowcase
+          isActive={showcaseReveal > 0.5 && socialReveal < 0.5}
+          scrollProgress={showcaseReveal}
+        />
       </section>
 
       {/* PHASE D (1.32 - 1.65): Social & Media Section */}
