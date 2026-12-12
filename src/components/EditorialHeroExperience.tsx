@@ -71,8 +71,11 @@ export function EditorialHeroExperience() {
     rafId = requestAnimationFrame(animate);
 
     const onWheel = (e: WheelEvent) => {
+      if (targetProgress.current >= 2.25 && e.deltaY > 0) {
+        return; // Allow SocialMediaSection to scroll naturally anywhere on screen
+      }
       e.preventDefault();
-      targetProgress.current = Math.min(1.65, Math.max(0, targetProgress.current + e.deltaY * 0.0008));
+      targetProgress.current = Math.min(2.3, Math.max(0, targetProgress.current + e.deltaY * 0.0008));
     };
 
     let lastTouchY = 0;
@@ -259,12 +262,23 @@ export function EditorialHeroExperience() {
 
       {/* PHASE B (0.25 - 1.00): Cream Hero + Scaling Name + Frame Wipe + Chapters */}
       <div
-        className="relative z-20 flex h-screen w-full flex-col items-center justify-center px-4 pt-12"
+        className="relative z-20 flex h-screen w-full flex-col items-center justify-center overflow-hidden px-4 pt-12"
         style={{
           opacity: creamMix * (1 - showcaseReveal),
           pointerEvents: creamMix > 0.5 && showcaseReveal < 0.5 ? 'auto' : 'none',
         }}
       >
+        {/* Rotating Radial Prism Light-Rays Behind Portrait (circulates on scroll) */}
+        <div
+          className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[180vmax] w-[180vmax] -translate-x-1/2 -translate-y-1/2 opacity-65 blur-md"
+          style={{
+            background:
+              'repeating-conic-gradient(from 0deg, #D92D20 0deg 12deg, #E8E62D 12deg 22deg, #2A9D8F 22deg 34deg, #2A5CA8 34deg 48deg, #9B2C8E 48deg 62deg, #F4A261 62deg 74deg, #D92D20 74deg 90deg)',
+            transform: `rotate(${progress * 140}deg) scale(${0.95 + creamMix * 0.15})`,
+            maskImage: 'radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 55%, transparent 82%)',
+            WebkitMaskImage: 'radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 55%, transparent 82%)',
+          }}
+        />
           <div
             className="flex w-full max-w-[96vw] items-center justify-center gap-4 md:gap-8"
             style={{

@@ -65,13 +65,15 @@ interface FannedBooksShowcaseProps {
   scrollProgress?: number;
 }
 
-const WATERMARKS = [
-  { text: 'RAVI KISHAN', top: '8%', left: '6%', size: 'text-3xl md:text-5xl', opacity: 'opacity-[0.09]', speed: -40 },
-  { text: 'RAVI KISHAN', top: '24%', left: '58%', size: 'text-5xl md:text-7xl', opacity: 'opacity-[0.07]', speed: 55 },
-  { text: 'RAVI KISHAN', top: '44%', left: '12%', size: 'text-7xl md:text-[10vw]', opacity: 'opacity-[0.08]', speed: -70 },
-  { text: 'RAVI KISHAN', top: '68%', left: '48%', size: 'text-4xl md:text-6xl', opacity: 'opacity-[0.09]', speed: 45 },
-  { text: 'RAVI KISHAN', top: '82%', left: '8%', size: 'text-2xl md:text-4xl', opacity: 'opacity-[0.10]', speed: -30 },
-  { text: 'RAVI KISHAN', top: '14%', left: '34%', size: 'text-xl md:text-2xl', opacity: 'opacity-[0.11]', speed: 30 },
+const TUNNEL_PHOTOS = [
+  { src: '/images/cinema/tere-naam.webp', top: '8%', left: '6%', w: 'w-28 md:w-36', z: -200, outX: -180, outY: -120, rot: -18, blur: 'blur-[1px]', opacity: 'opacity-55' },
+  { src: '/images/cinema/saiyaan-hamar.webp', top: '14%', left: '72%', w: 'w-32 md:w-40', z: -120, outX: 190, outY: -100, rot: 16, blur: '', opacity: 'opacity-65' },
+  { src: '/images/cinema/race-gurram.webp', top: '58%', left: '8%', w: 'w-28 md:w-36', z: -160, outX: -160, outY: 130, rot: 14, blur: 'blur-[1px]', opacity: 'opacity-55' },
+  { src: '/images/politics/gorakhpur-2019.webp', top: '64%', left: '76%', w: 'w-36 md:w-44', z: -220, outX: 180, outY: 140, rot: -15, blur: 'blur-[1px]', opacity: 'opacity-50' },
+  { src: '/images/cinema/laapataa.webp', top: '28%', left: '18%', w: 'w-24 md:w-32', z: -260, outX: -130, outY: -70, rot: -12, blur: 'blur-[2px]', opacity: 'opacity-45' },
+  { src: '/images/cinema/hebbuli.webp', top: '34%', left: '66%', w: 'w-24 md:w-32', z: -240, outX: 140, outY: -60, rot: 12, blur: 'blur-[1px]', opacity: 'opacity-50' },
+  { src: '/images/cinema/pitambar.webp', top: '76%', left: '34%', w: 'w-24 md:w-28', z: -280, outX: -60, outY: 150, rot: -10, blur: 'blur-[2px]', opacity: 'opacity-45' },
+  { src: '/images/cinema/ganga.webp', top: '10%', left: '42%', w: 'w-24 md:w-28', z: -260, outX: 50, outY: -140, rot: 10, blur: 'blur-[2px]', opacity: 'opacity-45' },
 ];
 
 export function FannedBooksShowcase({
@@ -139,26 +141,48 @@ export function FannedBooksShowcase({
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-4 py-8 select-none"
-      style={{ perspective: '1400px' }}
+      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#070709] px-4 py-8 select-none"
+      style={{ perspective: '1400px', scrollbarWidth: 'none' }}
     >
-      {/* Multi-Size Scroll-Parallax RAVI KISHAN Watermarks */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {WATERMARKS.map((wm, i) => (
-          <span
+      {/* 3D Floating Photo Tunnel Background */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{
+          transformStyle: 'preserve-3d',
+          transform: reducedMotion
+            ? 'none'
+            : `translate3d(${tilt.y * -1.8}px, ${tilt.x * 1.8}px, 0px)`,
+          transition: 'transform 250ms ease-out',
+        }}
+      >
+        {TUNNEL_PHOTOS.map((photo, i) => (
+          <div
             key={i}
-            className={`absolute font-black tracking-tighter text-[#181818] uppercase select-none ${wm.size} ${wm.opacity}`}
+            className={`absolute overflow-hidden rounded-md shadow-2xl ${photo.w} ${photo.blur} ${photo.opacity}`}
             style={{
-              top: wm.top,
-              left: wm.left,
-              transform: `translateY(${(1 - scrollProgress) * wm.speed}px)`,
+              top: photo.top,
+              left: photo.left,
+              transform: `translate3d(${(1 - scrollProgress) * photo.outX}px, ${(1 - scrollProgress) * photo.outY}px, ${photo.z + (1 - scrollProgress) * 180}px) rotateZ(${(1 - scrollProgress) * photo.rot}deg)`,
               transition: 'transform 120ms linear',
             }}
           >
-            {wm.text}
-          </span>
+            <img
+              src={photo.src}
+              alt=""
+              className="aspect-[3/4] w-full object-cover object-top"
+            />
+          </div>
         ))}
       </div>
+
+      {/* Soft Foreground Spotlight behind the 3 books */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(255,253,246,0.22) 0%, rgba(7,7,9,0.35) 52%, rgba(7,7,9,0.72) 100%)',
+        }}
+      />
 
       <div
         className="relative flex h-[320px] w-full max-w-4xl items-center justify-center sm:h-[380px] md:h-[420px]"

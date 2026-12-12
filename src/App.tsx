@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { EditorialHeroExperience } from './components/EditorialHeroExperience';
+import { PoliticsScrollBackground } from './components/PoliticsScrollBackground';
 import { TheatricalStageScene } from './components/TheatricalStageScene';
 import { WindCloudTransition } from './components/WindCloudTransition';
 import { cinemaTimeline } from './data/cinemaTimeline';
@@ -93,14 +94,8 @@ export function App() {
 
   if (route.type === 'politics') {
     return (
-      <main className="relative w-full overflow-x-clip bg-zinc-950">
-        <WindCloudTransition
-          progress={pageProgress}
-          vertical
-          color={[0.36, 0.16, 0.03]}
-          nextColor={[0.04, 0.22, 0.18]}
-          className="pointer-events-none fixed inset-0 z-0 h-full w-full"
-        />
+      <main className="relative w-full overflow-x-clip bg-[#141115]">
+        <PoliticsScrollBackground progress={pageProgress} />
         <SpeedometerTimelinePage
           pageTitle="POLITICS"
           accentClass="text-orange-400"

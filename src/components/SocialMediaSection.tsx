@@ -42,7 +42,7 @@ export function SocialMediaSection() {
         {/* Vertical Column Stack of Embedded Posts */}
         <div className="flex flex-col gap-6">
           {/* 1. YouTube Video */}
-          <div className="border border-[#D92D20] bg-[#F0EEE6] p-1.5">
+          <div className="overflow-hidden border border-[#D92D20] bg-[#F0EEE6] p-1.5">
             <div className="relative bg-[#111]">
               {videoId ? (
                 <iframe
@@ -57,25 +57,25 @@ export function SocialMediaSection() {
           </div>
 
           {/* 2. Instagram Post Embed */}
-          <div className="border border-[#D92D20] bg-[#F0EEE6] p-1.5">
-            <div className="relative h-[440px] overflow-hidden bg-white">
+          <div className="overflow-hidden border border-[#D92D20] bg-[#F0EEE6] p-1.5">
+            <div className="relative h-[440px] w-full overflow-hidden bg-white">
               <iframe
                 src={SOCIAL_MEDIA_CONFIG.instagramPost.embedUrl}
                 title="Instagram Post"
-                className="h-[520px] w-full border-0"
+                className="h-[520px] w-full max-w-full border-0"
                 scrolling="no"
               />
             </div>
           </div>
 
           {/* 3. X (Twitter) Post Embed */}
-          <div className="border border-[#D92D20] bg-[#F0EEE6] p-1.5">
-            <div className="relative overflow-hidden bg-white">
+          <div className="overflow-hidden border border-[#D92D20] bg-[#F0EEE6] p-1.5">
+            <div className="relative h-[520px] w-full overflow-hidden bg-white">
               <iframe
                 src={SOCIAL_MEDIA_CONFIG.xPost.embedUrl}
                 title="X Post"
                 scrolling="no"
-                className="h-[560px] w-full border-0"
+                className="h-[560px] w-full max-w-full border-0"
               />
             </div>
           </div>
