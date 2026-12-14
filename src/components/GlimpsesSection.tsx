@@ -16,13 +16,13 @@ export function GlimpsesSection({ active = true }: { active?: boolean }) {
                 }}
             />
 
-            {/* Faint oversized editorial watermark */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.045] select-none">
-                <span className="font-serif text-[36vw] font-black italic tracking-tighter text-[#181818]">
+            {/* Oversized editorial watermark */}
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.14] select-none">
+                <span className="font-serif text-[36vw] font-black italic tracking-tighter text-[#2A5CA8]">
                     RK
                 </span>
             </div>
-            <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-4">
+            <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-2xl border border-white/60 bg-white/40 p-6 shadow-sm backdrop-blur-md md:p-8">
                 <div
                     className={`border-b border-[#2A5CA8]/20 pb-2.5 transition-all duration-700 ease-out ${active ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
                         }`}
