@@ -85,7 +85,7 @@ export function App() {
           pageTitle="CINEMA"
           accentClass="text-amber-400"
           bgClass="bg-transparent"
-          entries={cinemaTimeline}
+          entries={[...cinemaTimeline].reverse()}
           onProgressChange={setPageProgress}
         />
       </main>
@@ -100,7 +100,7 @@ export function App() {
           pageTitle="POLITICS"
           accentClass="text-orange-400"
           bgClass="bg-transparent"
-          entries={politicsTimeline}
+          entries={[...politicsTimeline].reverse()}
           onProgressChange={setPageProgress}
         />
       </main>

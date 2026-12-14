@@ -1,111 +1,88 @@
-import { useState } from 'react';
+export function GlimpsesSection({ active = true }: { active?: boolean }) {
+    return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-y-auto bg-gradient-to-br from-[#DCEBFA] via-[#EAF3FC] to-[#CFE3F8] px-6 pt-16 pb-6 text-[#181818] md:px-12">
+            {/* Subtle aurora glows */}
+            <div className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#2A5CA8]/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-[#7EB6FF]/25 blur-3xl" />
 
-export interface GlimpseItem {
-  id: string;
-  index: string;
-  title: string;
-  imageUrl: string;
-  quote: string;
-}
-
-export const GLIMPSES: GlimpseItem[] = [
-  {
-    id: 'bhojpuri',
-    index: '01',
-    title: 'Bhojpuri Cinema',
-    imageUrl: '/images/cinema/saiyaan-hamar.webp',
-    quote:
-      'Rising from humble beginnings to become one of the defining faces of modern Bhojpuri cinema, his work helped elevate regional storytelling onto a national stage. Through charismatic performances, mass appeal, and an authentic connection with grassroots audiences, he turned regional cinema into a cultural phenomenon while opening doors for a new generation of artists and filmmakers.',
-  },
-  {
-    id: 'bollywood',
-    index: '02',
-    title: 'Bollywood',
-    imageUrl: '/images/cinema/tere-naam.webp',
-    quote:
-      'Transitioning seamlessly into mainstream Hindi cinema, he carved out a distinct identity with memorable, high-impact roles across critically acclaimed dramas and commercial entertainers. Working alongside celebrated directors and ensemble casts, his versatility and screen presence consistently stood out, proving his range well beyond regional boundaries.',
-  },
-  {
-    id: 'south',
-    index: '03',
-    title: 'South Indian Cinema',
-    imageUrl: '/images/cinema/race-gurram.webp',
-    quote:
-      'Expanding his creative footprint into South Indian films, he embraced diverse languages, cinematic styles, and larger-than-life storytelling. His performances in Telugu, Tamil, and Kannada productions earned wide appreciation from new audiences, reflecting his adaptability and genuine respect for every film industry he steps into.',
-  },
-  {
-    id: 'politics',
-    index: '04',
-    title: 'Public Service & Politics',
-    imageUrl: '/images/politics/gorakhpur-2019.webp',
-    quote:
-      'Building on decades of public trust and deep cultural roots, he stepped into active politics to serve the people directly. As an elected representative, his focus remains on grassroots development, cultural preservation, youth empowerment, and bringing meaningful infrastructure and opportunities to his constituency.',
-  },
-  {
-    id: 'journey',
-    index: '05',
-    title: 'The Journey',
-    imageUrl: '/images/portrait.webp',
-    quote:
-      'From an aspiring artist navigating early struggles in Mumbai to becoming a pan-Indian actor and a dedicated public representative, his journey is defined by resilience, reinvention, and an unwavering bond with the people. Every chapter reflects a rare ability to evolve with the times while staying grounded in his values and roots.',
-  },
-];
-
-export function GlimpsesSection() {
-  const [activeIdx, setActiveIdx] = useState<number>(0);
-  const active = GLIMPSES[activeIdx];
-
-  return (
-    <div className="relative flex h-full w-full items-center justify-center bg-[#6B0808] px-6 pt-16 pb-10 md:px-14">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 md:grid-cols-12">
-        {/* Left: Giant Headline + Hover Photo Pop-up */}
-        <div className="relative md:col-span-5">
-          <h2 className="font-black tracking-tighter text-[#111] text-5xl leading-[0.88] uppercase md:text-7xl">
-            FIVE
-            <br />
-            WORLDS
-            <br />
-            ONE VOICE
-          </h2>
-          <div className="pointer-events-none absolute top-1/2 left-1/2 z-20 h-64 w-48 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-lg border-2 border-[#F0EEE6] shadow-2xl transition-all duration-300">
-            <img
-              src={active.imageUrl}
-              alt={active.title}
-              className="h-full w-full object-cover object-top"
+            {/* Faint editorial dot-grid */}
+            <div
+                className="pointer-events-none absolute inset-0 opacity-35"
+                style={{
+                    backgroundImage: 'radial-gradient(#2A5CA8 0.75px, transparent 0.75px)',
+                    backgroundSize: '24px 24px',
+                    maskImage: 'radial-gradient(ellipse at center, black 45%, transparent 85%)',
+                    WebkitMaskImage: 'radial-gradient(ellipse at center, black 45%, transparent 85%)',
+                }}
             />
-          </div>
-        </div>
 
-        {/* Right: Numbered Interactive List + Cursive Quote */}
-        <div className="flex flex-col gap-5 md:col-span-7">
-          <div className="flex flex-col gap-1">
-            {GLIMPSES.map((item, i) => (
-              <button
-                key={item.id}
-                onMouseEnter={() => setActiveIdx(i)}
-                onClick={() => setActiveIdx(i)}
-                className={`flex cursor-pointer items-baseline justify-between border-b py-2.5 text-left transition-colors ${
-                  activeIdx === i
-                    ? 'border-[#F0EEE6] text-[#F0EEE6]'
-                    : 'border-[#F0EEE6]/20 text-[#F0EEE6]/60 hover:text-[#F0EEE6]'
-                }`}
-              >
-                <span className="text-base font-bold uppercase md:text-lg">
-                  <span className="mr-3 font-serif text-xs italic text-[#E8E62D]">
-                    {item.index}
-                  </span>
-                  {item.title}
+            {/* Faint oversized editorial watermark */}
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.045] select-none">
+                <span className="font-serif text-[36vw] font-black italic tracking-tighter text-[#181818]">
+                    RK
                 </span>
-                <span className="text-xs">→</span>
-              </button>
-            ))}
-          </div>
+            </div>
+            <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-4">
+                <div
+                    className={`border-b border-[#2A5CA8]/20 pb-2.5 transition-all duration-700 ease-out ${active ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+                        }`}
+                >
+                    <h1 className="font-serif text-2xl font-bold tracking-wide text-[#181818] md:text-3xl">
+                        From Silver Screen to Parliament
+                    </h1>
+                </div>
 
-          <blockquote className="min-h-[120px] border-l-2 border-[#E8E62D] pl-4 font-serif text-sm leading-relaxed italic text-[#F0EEE6]/95 md:text-base">
-            “{active.quote}”
-          </blockquote>
+                <article
+                    className={`border-l-2 border-[#2A5CA8]/50 pl-4 transition-all duration-700 ease-out md:pl-6 ${active ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+                        }`}
+                >
+                    <h2 className="font-serif text-lg font-semibold tracking-wide text-[#2A5CA8] md:text-xl">
+                        1. Cinema Journey
+                    </h2>
+                    <blockquote className="mt-2 space-y-2 font-serif text-xs italic leading-relaxed text-[#181818]/90 md:text-[14px] md:leading-relaxed">
+                        <p>
+                            &ldquo;Ravi Kishan, born Ravindra Shukla on 17 July 1969, began his journey with a
+                            dream of making a mark in the world of cinema. Entering the Hindi film industry in
+                            the early 1990s, he faced the challenges of finding opportunities and establishing
+                            his identity. Through persistence and dedication, he gradually built his career,
+                            exploring diverse roles and proving his versatility as an actor.&rdquo;
+                        </p>
+                        <p>
+                            &ldquo;His breakthrough in Bhojpuri cinema with <span className="not-italic font-medium">Saiyaan Hamar</span> (2003)
+                            brought him widespread recognition and established him as one of the industry&apos;s
+                            leading stars. From Bhojpuri blockbusters to Hindi films and performances in Telugu
+                            cinema, Ravi Kishan continued expanding his artistic horizons. His journey reflects
+                            years of hard work, reinvention and an enduring connection with audiences across
+                            India.&rdquo;
+                        </p>
+                    </blockquote>
+                </article>
+
+                <article
+                    className={`border-l-2 border-[#181818]/30 pl-4 transition-all duration-700 delay-150 ease-out md:pl-6 ${active ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+                        }`}
+                >
+                    <h2 className="font-serif text-lg font-semibold tracking-wide text-[#181818] md:text-xl">
+                        2. Political Journey
+                    </h2>
+                    <blockquote className="mt-2 space-y-2 font-serif text-xs italic leading-relaxed text-[#181818]/90 md:text-[14px] md:leading-relaxed">
+                        <p>
+                            &ldquo;After establishing himself in Indian cinema, Ravi Kishan entered electoral
+                            politics in 2014, contesting the Lok Sabha election from Jaunpur. In 2017, he joined
+                            the Bharatiya Janata Party, beginning a new chapter in his public life. His
+                            transition from entertainment to politics represented a shift from portraying stories
+                            on screen to becoming involved in public representation and governance.&rdquo;
+                        </p>
+                        <p>
+                            &ldquo;In 2019, he won the Lok Sabha election from Gorakhpur, Uttar Pradesh, marking
+                            his entry into Parliament. He secured re-election in 2024, continuing his
+                            representation of the constituency for a second consecutive term. Today, his identity
+                            extends beyond cinema, encompassing his responsibilities as a parliamentarian and
+                            his continuing presence in Indian public life.&rdquo;
+                        </p>
+                    </blockquote>
+                </article>
+            </div>
         </div>
-      </div>
-    </div>
-  );
+    );
 }

@@ -191,11 +191,26 @@ export function SpeedometerTimelinePage({
                       ],
                     }}
                   >
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      className="h-full w-full object-cover object-center"
-                    />
+                    {item.secondaryImageUrl ? (
+                      <div className="grid h-full w-full grid-cols-2 gap-2">
+                        <img
+                          src={item.imageUrl}
+                          alt={item.title}
+                          className="h-full w-full object-contain"
+                        />
+                        <img
+                          src={item.secondaryImageUrl}
+                          alt={`${item.title} 2`}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.title}
+                        className="h-full w-full object-contain"
+                      />
+                    )}
                   </div>
 
                   {/* Separate Description Block with Alternating Alignment */}
