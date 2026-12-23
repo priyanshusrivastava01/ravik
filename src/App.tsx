@@ -11,9 +11,9 @@ const TheatricalStageScene = lazy(() =>
     default: m.TheatricalStageScene,
   })),
 );
-const WindCloudTransition = lazy(() =>
-  import('./components/WindCloudTransition').then((m) => ({
-    default: m.WindCloudTransition,
+const PersonalScrollBackground = lazy(() =>
+  import('./components/PersonalScrollBackground').then((m) => ({
+    default: m.PersonalScrollBackground,
   })),
 );
 const SpeedometerTimelinePage = lazy(() =>
@@ -23,6 +23,9 @@ const SpeedometerTimelinePage = lazy(() =>
 );
 const StoryPage = lazy(() =>
   import('./sections/StoryPage').then((m) => ({ default: m.StoryPage })),
+);
+const ExplorePage = lazy(() =>
+  import('./sections/ExplorePage').then((m) => ({ default: m.ExplorePage })),
 );
 
 import { cinemaTimeline } from './data/cinemaTimeline';
@@ -34,14 +37,17 @@ type Route =
   | { type: 'story'; slug: string }
   | { type: 'cinema' }
   | { type: 'politics' }
-  | { type: 'personal' };
+  | { type: 'personal' }
+  | { type: 'explore' };
 
 function parseHash(): Route {
-  const hash = window.location.hash;
+  const raw = window.location.hash.split('?')[0].replace(/\/+$/, '');
+  const hash = raw.toLowerCase();
   if (hash === '#/cinema') return { type: 'cinema' };
   if (hash === '#/politics') return { type: 'politics' };
   if (hash === '#/personal') return { type: 'personal' };
-  const storyMatch = hash.match(/^#\/story\/(.+)$/);
+  if (hash === '#/explore') return { type: 'explore' };
+  const storyMatch = raw.match(/^#\/story\/(.+)$/i);
   if (storyMatch) return { type: 'story', slug: storyMatch[1] };
   return { type: 'home' };
 }
@@ -51,13 +57,17 @@ export function App() {
   const [pageProgress, setPageProgress] = useState(0);
 
   useEffect(() => {
-    const onHashChange = () => {
+    const syncRoute = () => {
       const next = parseHash();
       setRoute(next);
       window.scrollTo(0, 0);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
 
   // Allow normal scrolling on subpages, lock single-screen on home
@@ -67,7 +77,7 @@ export function App() {
       document.body.style.overflow = 'hidden';
     } else {
       document.documentElement.style.overflow = 'auto';
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
   }, [route.type]);
 
@@ -138,14 +148,8 @@ export function App() {
   if (route.type === 'personal') {
     return (
       <Suspense fallback={null}>
-        <main className="relative w-full overflow-x-clip bg-zinc-950">
-          <WindCloudTransition
-            progress={pageProgress}
-            vertical
-            color={[0.04, 0.22, 0.18]}
-            nextColor={[0.05, 0.05, 0.08]}
-            className="pointer-events-none fixed inset-0 z-0 h-full w-full"
-          />
+        <main className="relative w-full overflow-x-clip bg-[#2E4A44]">
+          <PersonalScrollBackground progress={pageProgress} />
           <SpeedometerTimelinePage
             pageTitle="PERSONAL"
             accentClass="text-amber-300"
@@ -154,6 +158,14 @@ export function App() {
             onProgressChange={setPageProgress}
           />
         </main>
+      </Suspense>
+    );
+  }
+
+  if (route.type === 'explore') {
+    return (
+      <Suspense fallback={<div className="min-h-screen w-full bg-[#0C0B0E]" />}>
+        <ExplorePage />
       </Suspense>
     );
   }

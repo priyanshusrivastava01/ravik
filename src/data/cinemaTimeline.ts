@@ -50,7 +50,7 @@ export const cinemaTimeline: TimelineEntry[] = [
     year: '2006',
     title: 'Ganga',
     subtitle: 'Landmark Bhojpuri Drama',
-    imageUrl: '/images/cinema/ganga.png',
+    imageUrl: '/images/cinema/ganga.webp',
     aspectRatio: '1000 / 1203',
     description:
       'Shared the screen with Amitabh Bachchan and Hema Malini, elevating Bhojpuri storytelling to a national stage.',
@@ -68,7 +68,7 @@ export const cinemaTimeline: TimelineEntry[] = [
     year: '2014',
     title: 'Race Gurram',
     subtitle: 'Telugu Blockbuster Antagonist',
-    imageUrl: '/images/cinema/race-gurram.png',
+    imageUrl: '/images/cinema/race-gurram.webp',
     aspectRatio: '335 / 597',
     description:
       'Redefined himself as Maddali Siva Reddy opposite Allu Arjun, becoming one of South Indian cinema’s most sought-after villains.',
@@ -77,7 +77,7 @@ export const cinemaTimeline: TimelineEntry[] = [
     year: '2024',
     title: 'Laapataa Ladies',
     subtitle: 'Filmfare & IIFA Winner',
-    imageUrl: '/images/cinema/laapataa.png',
+    imageUrl: '/images/cinema/laapataa.webp',
     aspectRatio: '335 / 597',
     description:
       'Won both Filmfare and IIFA Best Supporting Actor awards for his razor-sharp performance as Inspector Shyam Manohar.',
@@ -86,7 +86,7 @@ export const cinemaTimeline: TimelineEntry[] = [
     year: '2026',
     title: 'Mirzapur: The Film',
     subtitle: 'Hindi Theatrical Release',
-    imageUrl: '/images/cinema/mirzapur-2026.png',
+    imageUrl: '/images/cinema/mirzapur-2026.webp',
     aspectRatio: '259 / 194',
     description:
       'Continues his big-screen momentum in Hindi cinema’s major 2026 theatrical release.',
@@ -95,7 +95,7 @@ export const cinemaTimeline: TimelineEntry[] = [
     year: '2026',
     title: 'Peddi',
     subtitle: 'Telugu Theatrical Release',
-    imageUrl: '/images/cinema/peddi-2026.png',
+    imageUrl: '/images/cinema/peddi-2026.webp',
     aspectRatio: '739 / 415',
     description:
       'Returns to Telugu cinema in a powerhouse role in the 2026 pan-India release Peddi.',

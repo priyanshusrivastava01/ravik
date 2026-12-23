@@ -6,9 +6,13 @@
   <meta name="theme-color" content="#171a24">
   <meta
     name="description"
-    content="Working Volumes is an original interactive Three.js library of seven tactile field guides for contemporary creative tools."
+    content="Explore the interactive 3D chronicle of Ravi Kishan — Cinema Life (Hindi, Bhojpuri & Telugu films), Political Life (2× Lok Sabha MP, Gorakhpur & Sansad Ratna Awardee), and Personal Life."
   >
-  <title>Working Volumes — Seven Tools for Making</title>
+  <meta
+    name="keywords"
+    content="Ravi Kishan, Ravi Kishan biography, Cinema Life, Political Life, Personal Life, Gorakhpur MP, Bhojpuri cinema, Hindi cinema, Telugu cinema, Sansad Ratna"
+  >
+  <title>Ravi Kishan — Three Lives, One Journey | Cinema, Politics &amp; Personal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -73,6 +77,78 @@
       overflow: hidden;
       background: var(--paper);
       transition: background-color 720ms var(--ease-out), color 520ms var(--ease-out);
+    }
+
+    .experience::before {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 60% 52% at 50% 48%, rgba(255, 248, 236, 0.22) 0%, rgba(255, 244, 228, 0.06) 48%, transparent 74%),
+        radial-gradient(circle at 50% 50%, transparent 48%, rgba(32, 24, 18, 0.16) 100%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .shelf-intro {
+      position: absolute;
+      top: 96px;
+      right: 24px;
+      left: 24px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 420ms var(--ease-out), transform 520ms var(--ease-out);
+    }
+
+    .shelf-intro__eyebrow {
+      margin: 0;
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .shelf-intro__title {
+      margin: 6px 0 0;
+      color: var(--ink);
+      font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .shelf-intro__hint {
+      margin: 10px 0 0;
+      color: var(--ink-soft);
+      opacity: 0.78;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .mode-detail .shelf-intro {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .browse-actions .text-button {
+      border-color: color-mix(in srgb, var(--ink) 38%, transparent);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--ink);
+      box-shadow: 0 4px 18px rgba(32, 24, 18, 0.08);
+    }
+
+    .browse-actions .text-button:hover {
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.78);
     }
 
     .frame {
@@ -177,6 +253,39 @@
       white-space: nowrap;
       pointer-events: none;
       transition: opacity 600ms var(--ease-out), transform 900ms var(--ease-out);
+    }
+
+    .detail-art-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 550ms var(--ease-out);
+    }
+
+    .mode-detail:not(.is-opening) .detail-art-backdrop {
+      opacity: 0.9;
+    }
+
+    .detail-art-backdrop svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 50%, rgba(0,0,0,0.14) 72%, rgba(0,0,0,0.06) 100%);
+      mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 50%, rgba(0,0,0,0.14) 72%, rgba(0,0,0,0.06) 100%);
+    }
+
+    .detail-art-backdrop .art-layer {
+      display: none;
+    }
+
+    .detail-art-backdrop[data-book="codex"] .art-cinema,
+    .detail-art-backdrop[data-book="claude-code"] .art-politics,
+    .detail-art-backdrop[data-book="cursor"] .art-personal {
+      display: block;
     }
 
     .scene-shell {
@@ -405,6 +514,11 @@
       transition: opacity 620ms var(--ease-out), transform 620ms var(--ease-out);
       pointer-events: none;
       backdrop-filter: blur(14px);
+    }
+
+    .mode-detail.is-opening .detail-panel {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
 
     .detail-panel::before {
@@ -759,6 +873,10 @@
         display: none;
       }
 
+      .mobile-page-reader {
+        display: none;
+      }
+
       .detail-panel {
         top: auto;
         right: 24px;
@@ -846,6 +964,10 @@
 
       .marker {
         width: 20px;
+      }
+
+      .mobile-page-reader {
+        display: none;
       }
 
       .detail-panel {
@@ -1019,19 +1141,27 @@
       right: clamp(34px, 5vw, 72px);
       bottom: auto;
       left: auto;
-      width: min(32vw, 390px);
-      max-height: 76vh;
+      width: min(34vw, 460px);
+      max-height: none;
+      overflow: visible;
       padding: 0;
       border: 0;
+      border-radius: 0;
       background: transparent;
       box-shadow: none;
       transform: translateY(calc(-50% + 18px));
       backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       color: var(--ink);
       transition:
         color 520ms var(--ease-out),
         opacity 620ms var(--ease-out),
         transform 620ms var(--ease-out);
+    }
+
+    .mode-detail.is-opening .detail-panel {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
 
     .detail-panel::before {
@@ -1116,6 +1246,10 @@
         justify-content: flex-start;
       }
 
+      .mobile-page-reader {
+        display: none;
+      }
+
       .detail-panel {
         top: auto;
         right: 24px;
@@ -1166,7 +1300,7 @@
 
     .editorial-header {
       position: absolute;
-      top: 30px;
+      top: 76px;
       right: 34px;
       left: 34px;
       z-index: 8;
@@ -1328,10 +1462,11 @@
     }
 
     .detail-panel {
-      top: 50%;
+      top: 52%;
       right: clamp(34px, 5vw, 78px);
       width: min(34vw, 460px);
-      max-height: 74vh;
+      max-height: none;
+      overflow: visible;
       color: var(--ink);
     }
 
@@ -1340,24 +1475,36 @@
     }
 
     .mode-detail .editorial-header {
-      opacity: 0.58;
+      opacity: 0.72;
       transform: translateY(-6px);
     }
 
+    .mode-detail .editorial-index {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms var(--ease-out);
+    }
+
+    @media (min-width: 881px) {
+      .mobile-page-reader {
+        display: none !important;
+      }
+    }
+
     .detail-title {
-      max-width: calc(100% - 28px);
-      font-size: clamp(3.5rem, 6.3vw, 6.7rem);
+      max-width: calc(100% - 48px);
+      font-size: clamp(2.85rem, 4.8vw, 4.8rem);
       font-weight: 400;
-      letter-spacing: -0.065em;
-      line-height: 0.82;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
     }
 
     .detail-deck {
       max-width: 38em;
-      margin-top: 24px;
+      margin-top: 18px;
       font-family: var(--serif);
-      font-size: clamp(1.05rem, 1.35vw, 1.3rem);
-      line-height: 1.5;
+      font-size: clamp(1rem, 1.18vw, 1.16rem);
+      line-height: 1.55;
     }
 
     .meta-list {
@@ -1497,9 +1644,22 @@
 
     @media (max-width: 880px) {
       .editorial-header {
-        top: 22px;
-        right: 22px;
-        left: 22px;
+        display: none;
+      }
+
+      .shelf-intro {
+        top: 98px;
+        right: 16px;
+        left: 16px;
+      }
+
+      .shelf-intro__title {
+        font-size: clamp(1.35rem, 6.2vw, 1.85rem);
+      }
+
+      .shelf-intro__hint {
+        margin-top: 6px;
+        font-size: 0.56rem;
       }
 
       .browse-ui {
@@ -1532,21 +1692,143 @@
         align-self: center;
       }
 
+      .mobile-page-reader {
+        display: none;
+      }
+
       .detail-panel {
         top: auto;
-        right: 22px;
-        bottom: 22px;
-        left: 22px;
+        right: 12px;
+        bottom: 10px;
+        left: 12px;
         width: auto;
-        max-height: 40vh;
+        max-height: 46vh;
+        overflow-y: auto;
+        padding: 12px 14px 14px;
+        border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+        border-radius: 18px;
+        background: color-mix(in srgb, var(--paper) 94%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 -10px 34px rgba(18, 12, 8, 0.16);
+      }
+
+      .mobile-page-reader {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 8px;
+        padding: 10px 12px;
+        max-height: 150px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+      }
+
+      .mobile-page-reader[hidden] {
+        display: none;
+      }
+
+      .mobile-page-reader.is-active ~ .detail-deck {
+        display: none;
+      }
+
+      .mobile-page-card + .mobile-page-card {
+        padding-top: 8px;
+        border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+      }
+
+      .mobile-page-meta {
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .mobile-page-title {
+        margin: 2px 0 3px;
+        font-family: "Iowan Old Style", Baskerville, Georgia, serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.18;
+        color: var(--ink);
+      }
+
+      .mobile-page-desc {
+        margin: 0;
+        font-family: "Iowan Old Style", Baskerville, Georgia, serif;
+        font-size: 0.86rem;
+        line-height: 1.42;
+        color: var(--ink);
+      }
+
+      .mobile-page-list {
+        margin: 4px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px 8px;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+        font-size: 0.72rem;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+
+      .mobile-page-list .is-heading {
+        grid-column: 1 / -1;
+        margin-top: 4px;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .detail-panel .close-button {
+        top: 12px;
+        right: 12px;
+        width: 34px;
+        height: 34px;
+      }
+
+      .detail-panel .eyebrow {
+        font-size: 0.56rem;
+        padding-right: 40px;
       }
 
       .detail-title {
-        font-size: clamp(3rem, 14vw, 5rem);
+        margin-top: 4px;
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+        line-height: 1.05;
+        padding-right: 40px;
       }
 
       .detail-deck {
-        font-size: 1rem;
+        margin-top: 6px;
+        font-size: 0.82rem;
+        line-height: 1.42;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .detail-panel .meta-list {
+        display: none;
+      }
+
+      .detail-panel .page-navigation {
+        margin-top: 10px;
+        padding-top: 10px;
+      }
+
+      .detail-panel .detail-controls {
+        margin-top: 8px;
       }
     }
 
@@ -1602,32 +1884,158 @@
 </head>
 <body>
   <main class="experience" id="experience">
+    <div class="detail-art-backdrop" id="detail-art-backdrop" data-book="codex" aria-hidden="true">
+      <!-- Cinema Life: Colorful marquee spotlight cones, vintage bronze/gold reel, crimson/amber filmstrip & clapperboard -->
+      <svg class="art-layer art-cinema" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <radialGradient id="cinSpot1" cx="0.22" cy="0.18" r="0.65">
+            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.55" />
+            <stop offset="55%" stop-color="#DC2626" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="cinSpot2" cx="0.82" cy="0.72" r="0.55">
+            <stop offset="0%" stop-color="#EA580C" stop-opacity="0.45" />
+            <stop offset="60%" stop-color="#991B1B" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#991B1B" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="cinBeam" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#B91C1C" stop-opacity="0.05" />
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#cinSpot1)" />
+        <rect width="1440" height="900" fill="url(#cinSpot2)" />
+        <!-- Cinema projector spotlight cones -->
+        <polygon points="80,40 760,880 420,900" fill="url(#cinBeam)" />
+        <polygon points="80,40 1240,420 960,640" fill="url(#cinBeam)" />
+        <!-- Vintage cinema reel -->
+        <g stroke="#92400E" stroke-width="2.2">
+          <circle cx="380" cy="430" r="245" stroke="#B45309" stroke-dasharray="7 8" />
+          <circle cx="380" cy="430" r="210" fill="#F59E0B" fill-opacity="0.12" />
+          <circle cx="380" cy="430" r="52" fill="#B91C1C" fill-opacity="0.18" />
+          <circle cx="380" cy="295" r="44" fill="#FFFBEB" fill-opacity="0.28" />
+          <circle cx="497" cy="362" r="44" fill="#FFFBEB" fill-opacity="0.28" />
+          <circle cx="497" cy="498" r="44" fill="#FFFBEB" fill-opacity="0.28" />
+          <circle cx="380" cy="565" r="44" fill="#FFFBEB" fill-opacity="0.28" />
+          <circle cx="263" cy="498" r="44" fill="#FFFBEB" fill-opacity="0.28" />
+          <circle cx="263" cy="362" r="44" fill="#FFFBEB" fill-opacity="0.28" />
+        </g>
+        <!-- Colorful 35mm filmstrip -->
+        <g transform="rotate(-8 740 130)">
+          <rect x="740" y="130" width="640" height="146" rx="8" fill="#7C2D12" fill-opacity="0.22" stroke="#9A3412" stroke-width="2" />
+          <line x1="740" y1="154" x2="1380" y2="154" stroke="#D97706" stroke-width="1.6" />
+          <line x1="740" y1="252" x2="1380" y2="252" stroke="#D97706" stroke-width="1.6" />
+          <rect x="765" y="164" width="110" height="78" rx="4" fill="#F59E0B" fill-opacity="0.22" stroke="#B45309" />
+          <rect x="895" y="164" width="110" height="78" rx="4" fill="#DC2626" fill-opacity="0.2" stroke="#991B1B" />
+          <rect x="1025" y="164" width="110" height="78" rx="4" fill="#EA580C" fill-opacity="0.22" stroke="#9A3412" />
+          <rect x="1155" y="164" width="110" height="78" rx="4" fill="#D97706" fill-opacity="0.22" stroke="#92400E" />
+        </g>
+        <!-- Clapperboard bottom right -->
+        <g transform="rotate(6 970 560)" stroke="#7C2D12" stroke-width="2">
+          <rect x="970" y="560" width="260" height="175" rx="8" fill="#991B1B" fill-opacity="0.2" />
+          <path d="M970 560 L1230 560 L1230 518 L970 518 Z" fill="#D97706" fill-opacity="0.28" />
+          <path d="M1005 518 L1030 560 M1060 518 L1085 560 M1115 518 L1140 560 M1170 518 L1195 560" stroke="#7C2D12" stroke-width="3" />
+        </g>
+        <!-- Glowing marquee star -->
+        <path d="M1190 360 L1204 398 L1244 398 L1212 422 L1224 460 L1190 436 L1156 460 L1168 422 L1136 398 L1176 398 Z" fill="#F59E0B" fill-opacity="0.35" stroke="#B45309" stroke-width="2" />
+      </svg>
+
+      <!-- Political Life: Saffron/Terracotta & Royal Navy Parliament dome, colonnade & mandate wheel -->
+      <svg class="art-layer art-politics" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <radialGradient id="polGlow" cx="0.72" cy="0.28" r="0.65">
+            <stop offset="0%" stop-color="#EA580C" stop-opacity="0.48" />
+            <stop offset="55%" stop-color="#1E3A8A" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#polGlow)" />
+        <g stroke="#1E3A8A" stroke-width="2">
+          <path d="M140 720 L1300 720" stroke="#C2410C" stroke-width="2.4" />
+          <path d="M220 675 L1220 675" />
+          <path d="M260 510 L1180 510" fill="#EA580C" fill-opacity="0.14" />
+          <path d="M460 510 C460 320, 980 320, 980 510" fill="#EA580C" fill-opacity="0.18" stroke="#9A3412" />
+          <path d="M655 340 L720 245 L785 340" fill="#F59E0B" fill-opacity="0.28" stroke="#B45309" />
+          <line x1="720" y1="205" x2="720" y2="245" stroke="#B45309" stroke-width="2.4" />
+          <line x1="300" y1="510" x2="300" y2="675" />
+          <line x1="380" y1="510" x2="380" y2="675" />
+          <line x1="460" y1="510" x2="460" y2="675" />
+          <line x1="540" y1="510" x2="540" y2="675" />
+          <line x1="620" y1="510" x2="620" y2="675" />
+          <line x1="700" y1="510" x2="700" y2="675" />
+          <line x1="780" y1="510" x2="780" y2="675" />
+          <line x1="860" y1="510" x2="860" y2="675" />
+          <line x1="940" y1="510" x2="940" y2="675" />
+          <line x1="1020" y1="510" x2="1020" y2="675" />
+          <line x1="1100" y1="510" x2="1100" y2="675" />
+        </g>
+        <g stroke="#1E40AF" stroke-width="2">
+          <circle cx="1110" cy="250" r="145" stroke-dasharray="6 7" stroke="#EA580C" />
+          <circle cx="1110" cy="250" r="105" fill="#1D4ED8" fill-opacity="0.14" />
+          <circle cx="1110" cy="250" r="24" fill="#EA580C" fill-opacity="0.3" />
+          <path d="M1110 105 L1110 395 M965 250 L1255 250 M1007 147 L1213 353 M1213 147 L1007 353" />
+        </g>
+      </svg>
+
+      <!-- Personal Life: Emerald-teal, temple saffron & golden diya glow -->
+      <svg class="art-layer art-personal" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <radialGradient id="perGlow" cx="0.72" cy="0.58" r="0.6">
+            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45" />
+            <stop offset="55%" stop-color="#0F766E" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#0F766E" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#perGlow)" />
+        <g stroke="#115E59" stroke-width="2">
+          <path d="M180 760 L180 390 C180 230, 560 230, 560 390 L560 760" fill="#0D9488" fill-opacity="0.12" />
+          <path d="M235 760 L235 415 C235 290, 505 290, 505 415 L505 760" stroke-dasharray="5 7" stroke="#B45309" />
+          <line x1="370" y1="265" x2="370" y2="365" stroke="#B45309" />
+          <path d="M342 405 C342 372, 398 372, 398 405 L410 432 L330 432 Z" fill="#F59E0B" fill-opacity="0.3" stroke="#B45309" />
+          <circle cx="370" cy="442" r="7" fill="#B45309" />
+        </g>
+        <g stroke="#B45309" stroke-width="2">
+          <path d="M980 610 C1030 665, 1170 665, 1220 610 Z" fill="#DC2626" fill-opacity="0.24" stroke="#991B1B" />
+          <path d="M1100 595 C1078 555, 1084 510, 1100 480 C1116 510, 1122 555, 1100 595 Z" fill="#F59E0B" fill-opacity="0.48" />
+          <circle cx="1100" cy="545" r="95" stroke-dasharray="5 8" />
+          <path d="M840 760 Q1100 690 1360 760" stroke="#0F766E" />
+          <path d="M920 220 Q1080 150 1240 220 Q1160 290 1080 245 Q1000 290 920 220 Z" fill="#0D9488" fill-opacity="0.16" stroke="#0F766E" stroke-dasharray="4 6" />
+        </g>
+      </svg>
+    </div>
+
     <div class="scene-shell">
       <canvas id="scene" aria-hidden="true"></canvas>
     </div>
 
-    <header class="editorial-header" aria-label="Collection">
+    <div class="shelf-intro">
+      <p class="shelf-intro__eyebrow">Ravi Kishan · 1969 – Present</p>
+      <h1 class="shelf-intro__title">Three Lives, One Journey</h1>
+      <p class="shelf-intro__hint">Click any book to open</p>
+    </div>
+
+    <header class="editorial-header" aria-label="Ravi Kishan Chronicles">
       <div class="editorial-identity">
-        <strong>Working Volumes</strong>
-        <span>Seven field guides for making</span>
+        <strong>Ravi Kishan</strong>
+        <span>Three chronicles · Cinema, Politics &amp; Personal</span>
       </div>
       <div class="editorial-index">
-        <span>Edition 02 · 2026</span>
-        <span id="palette-label">Ultramarine · bone · copper</span>
+        <span>Official Archive · 2026</span>
+        <span id="palette-label">Obsidian · amber · gold</span>
       </div>
     </header>
 
     <div class="pointer-label" id="pointer-label" aria-hidden="true">
       <span id="pointer-label-index">Volume 01</span>
-      <strong id="pointer-label-title">Codex</strong>
+      <strong id="pointer-label-title">Cinema Life</strong>
     </div>
 
-    <section class="browse-ui" id="browse-ui" aria-label="Shelf navigation">
+    <section class="browse-ui" id="browse-ui" aria-label="Chronicle shelf navigation">
       <div class="selection">
-        <span class="counter" id="counter">01 / 07</span>
+        <span class="counter" id="counter">01 / 03</span>
         <div class="selection__copy">
-          <h1 class="selection__title" id="selection-title">Codex</h1>
-          <p class="selection__note" id="selection-note">Precise intent, translated into tested systems.</p>
+          <h2 class="selection__title" id="selection-title">Cinema Life</h2>
+          <p class="selection__note" id="selection-note">Three decades across Hindi, Bhojpuri, and South Indian cinema.</p>
         </div>
       </div>
 
@@ -1643,7 +2051,7 @@
 
       <nav class="index-nav" aria-label="Volume index">
         <div class="markers" id="markers" role="tablist" aria-label="Choose a volume"></div>
-        <p class="microcopy">Wheel · arrows · select</p>
+        <p class="microcopy">Click book to open · arrows</p>
       </nav>
     </section>
 
@@ -1659,27 +2067,28 @@
       <button class="close-button" id="close-detail" type="button" aria-label="Return volume to shelf">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"></path></svg>
       </button>
-      <p class="eyebrow" id="detail-eyebrow">Volume I · Agentic craft</p>
-      <h2 class="detail-title" id="detail-title">Codex</h2>
+      <p class="eyebrow" id="detail-eyebrow">Volume I · 700+ Films · 1992–Present</p>
+      <h2 class="detail-title" id="detail-title">Cinema Life</h2>
+      <div class="mobile-page-reader" id="mobile-page-reader" hidden aria-live="polite"></div>
       <p class="detail-deck" id="detail-deck">
-        A field manual for turning clear intent into working software, with verification treated as part of the craft.
+        From Pitambar and Tere Naam to reviving Bhojpuri cinema and commanding South Indian blockbusters—a chronological chronicle of Ravi Kishan’s unforgettable screen presence.
       </p>
       <dl class="meta-list">
         <div>
           <dt>Binding</dt>
-          <dd id="detail-binding">Evergreen cloth · antique brass foil</dd>
+          <dd id="detail-binding">Collector’s edition · gold foil</dd>
         </div>
         <div>
           <dt>Format</dt>
-          <dd id="detail-format">148 × 216 mm · imagined edition</dd>
+          <dd id="detail-format">148 × 216 mm · 8 film chapters</dd>
         </div>
         <div>
           <dt>Theme</dt>
-          <dd id="detail-theme">Intent into implementation</dd>
+          <dd id="detail-theme">Cinema Life · 1992–Present</dd>
         </div>
         <div>
           <dt>Motif</dt>
-          <dd id="detail-motif">Nested brackets</dd>
+          <dd id="detail-motif">Silver Screen Chronicles</dd>
         </div>
       </dl>
       <div class="page-navigation" role="group" aria-label="Browse sample pages">
@@ -1708,8 +2117,8 @@
     <section class="static-fallback" id="static-fallback" aria-labelledby="fallback-title" hidden>
       <div class="fallback__header">
         <div>
-          <p class="fallback__kicker">Working Volumes · Static catalog</p>
-          <h2 id="fallback-title">Seven tools for making.</h2>
+          <p class="fallback__kicker">Ravi Kishan · Official Chronicles</p>
+          <h2 id="fallback-title">Three Chronicles — Cinema, Politics &amp; Personal Life.</h2>
         </div>
         <p class="fallback__status" id="fallback-status">
           The complete catalog remains readable while the interactive shelf is prepared.
@@ -1730,10 +2139,10 @@
       </div>
     </section>
 
-    <div class="loading" id="loading" aria-live="polite">
-      <div class="loading__inner">
+    <div class="loading" id="loading" aria-live="polite" hidden>
+      <div class="loading__inner" style="display:none">
         <div class="loading__mark" aria-hidden="true"></div>
-        <p>Binding the collection</p>
+        <p></p>
       </div>
     </div>
   </main>
@@ -1748,30 +2157,30 @@
     const BOOKS = [
       {
         id: "codex",
-        title: "Codex",
+        title: "Cinema Life",
         roman: "I",
-        discipline: "Agentic craft",
-        note: "Precise intent, translated into tested systems.",
-        deck: "A field manual for delegating repository work to Codex: state the intent, let the agent trace the system, and treat tests and browser proof as part of the craft.",
-        binding: "Ultramarine cloth · copper foil",
-        format: "148 × 216 mm · imagined edition",
-        theme: "Codex · intent into implementation",
-        motif: "Nested brackets",
+        discipline: "700+ Films · 1992–Present",
+        note: "Three decades across Hindi, Bhojpuri, and South Indian cinema.",
+        deck: "From Pitambar and Tere Naam to reviving Bhojpuri cinema and commanding South Indian blockbusters—a chronological chronicle of Ravi Kishan’s unforgettable screen presence.",
+        binding: "Collector’s edition · gold foil",
+        format: "148 × 216 mm · 8 film chapters",
+        theme: "Cinema Life · 1992–Present",
+        motif: "Silver Screen Chronicles",
         motifKey: "brackets",
-        paletteLabel: "Ultramarine · bone · copper",
-        color: "#182a43",
-        foil: "#c87046",
+        paletteLabel: "Obsidian · amber · gold",
+        color: "#2a1718",
+        foil: "#c97a3d",
         palette: {
-          paper: "#171a24",
-          paperDeep: "#10131b",
-          paperPale: "#f1eadf",
-          ink: "#f4eee6",
-          inkSoft: "#b9b4ae",
-          wall: "#171a24",
-          shelf: "#3a2118",
-          shelfDark: "#1c0e0a",
-          light: "#f4d7b9",
-          fill: "#9fb3c9"
+          paper: "#C8B39A",
+          paperDeep: "#AD967C",
+          paperPale: "#FAF3E8",
+          ink: "#1E1712",
+          inkSoft: "#4E3B25",
+          wall: "#C8B39A",
+          shelf: "#8F7256",
+          shelfDark: "#5E4732",
+          light: "#FFF1DC",
+          fill: "#D8C2A6"
         },
         width: 1.02,
         height: 1.58,
@@ -1781,30 +2190,30 @@
       },
       {
         id: "claude-code",
-        title: "Claude Code",
+        title: "Political Life",
         roman: "II",
-        discipline: "Contextual reasoning",
-        note: "Long context, held with deliberation and care.",
-        deck: "An annotated volume on Claude Code’s context-first practice: read the project, reason across files, preserve the surrounding work, and make every intervention explainable.",
-        binding: "Burnt-orange cloth · antique-gold foil",
-        format: "156 × 228 mm · imagined edition",
-        theme: "Claude Code · context before intervention",
-        motif: "Interlaced paths",
+        discipline: "Member of Parliament · Gorakhpur",
+        note: "Two-term Lok Sabha MP and Sansad Ratna Awardee—channeling public connection into parliamentary voice.",
+        deck: "From entering public life in Jaunpur to winning back-to-back Lok Sabha mandates in Gorakhpur and earning the Sansad Ratna Award—a chronicle of service and democracy.",
+        binding: "Collector’s edition · antique-gold foil",
+        format: "156 × 228 mm · 8 public chapters",
+        theme: "Political Life · 2014–2025",
+        motif: "Service & Democracy",
         motifKey: "paths",
         paletteLabel: "Burnt orange · cream · burgundy",
         color: "#c24d24",
         foil: "#efc16d",
         palette: {
-          paper: "#762f1b",
-          paperDeep: "#572113",
-          paperPale: "#ffe4c5",
-          ink: "#fff0df",
-          inkSoft: "#e3bfa8",
-          wall: "#762f1b",
-          shelf: "#402015",
-          shelfDark: "#1d0d08",
-          light: "#ffd19a",
-          fill: "#dc8c6b"
+          paper: "#D4AE8E",
+          paperDeep: "#B88F6D",
+          paperPale: "#FFF5E8",
+          ink: "#2A1810",
+          inkSoft: "#6E3518",
+          wall: "#D4AE8E",
+          shelf: "#966A4B",
+          shelfDark: "#63422C",
+          light: "#FFE8C8",
+          fill: "#DFB894"
         },
         width: 1.1,
         height: 1.46,
@@ -1814,168 +2223,36 @@
       },
       {
         id: "cursor",
-        title: "Cursor",
+        title: "Personal Life",
         roman: "III",
-        discipline: "Directed editing",
-        note: "A fast line between the thought and the file.",
-        deck: "A compact handbook for editing with Cursor: navigate living codebases quickly, keep the active context close, and change the right surface without disturbing the rest.",
-        binding: "Citron cloth · black gloss foil",
-        format: "140 × 210 mm · imagined edition",
-        theme: "Cursor · navigation with momentum",
-        motif: "Directional caret",
+        discipline: "Jaunpur Roots & Discipline · 1969–Present",
+        note: "Born in Jaunpur, shaped by early struggle, family devotion, and spiritual grounding.",
+        deck: "Born Ravindra Shyamnarayan Shukla in 1969, raised in Kerakat, Jaunpur, and grounded by family, faith, and daily discipline—the quiet life behind the public icon.",
+        binding: "Collector’s edition · sapphire-gold foil",
+        format: "140 × 210 mm · 8 personal chapters",
+        theme: "Personal Life · 1969–2026",
+        motif: "The Soft Boy · Jaunpur to Mumbai",
         motifKey: "caret",
-        paletteLabel: "Citron · ink · off-white",
-        color: "#afc400",
-        foil: "#171a16",
+        paletteLabel: "Sapphire · ivory · gold",
+        color: "#1f355e",
+        foil: "#d4af70",
         palette: {
-          paper: "#c3cf21",
-          paperDeep: "#9eaa16",
-          paperPale: "#f0f2c9",
-          ink: "#171914",
-          inkSoft: "#485015",
-          wall: "#c3cf21",
-          shelf: "#3b2418",
-          shelfDark: "#1c0f09",
-          light: "#fff6ce",
-          fill: "#dce37e"
+          paper: "#A4BCD4",
+          paperDeep: "#87A2BD",
+          paperPale: "#F4F8FC",
+          ink: "#142030",
+          inkSoft: "#2A4362",
+          wall: "#A4BCD4",
+          shelf: "#87735F",
+          shelfDark: "#594A3B",
+          light: "#EEF5FC",
+          fill: "#B6CBE0"
         },
         width: 0.92,
         height: 1.52,
         depth: 0.22,
         chapters: ["Navigation", "Selection", "Momentum"],
         seed: 33
-      },
-      {
-        id: "antigravity",
-        title: "Antigravity",
-        roman: "IV",
-        discipline: "Spatial systems",
-        note: "Ideas released from the flatness of the page.",
-        deck: "A speculative atlas for Antigravity’s spatial way of working: let agents move across tools, make complex structures visible, and understand the system through motion.",
-        binding: "Cobalt cloth · cool-silver foil",
-        format: "162 × 240 mm · imagined edition",
-        theme: "Antigravity · structure in motion",
-        motif: "Suspended orbits",
-        motifKey: "orbits",
-        paletteLabel: "Cobalt · sky · silver",
-        color: "#1537a1",
-        foil: "#dbe8f1",
-        palette: {
-          paper: "#142a80",
-          paperDeep: "#0b1953",
-          paperPale: "#dbe8f1",
-          ink: "#f3f5f2",
-          inkSoft: "#b5c7e9",
-          wall: "#142a80",
-          shelf: "#3b2117",
-          shelfDark: "#1a0d08",
-          light: "#e5edf2",
-          fill: "#5f85dc"
-        },
-        width: 1.08,
-        height: 1.68,
-        depth: 0.25,
-        chapters: ["System map", "Tool orbit", "Spatial proof"],
-        seed: 44
-      },
-      {
-        id: "figma",
-        title: "Figma",
-        roman: "V",
-        discipline: "Collaborative form",
-        note: "Components, conversations, and systems in common.",
-        deck: "A modular reader on designing in Figma: move from loose frames to shared components, invite critique into the canvas, and leave behind a system others can extend.",
-        binding: "Vermilion cloth · rose-gold foil",
-        format: "150 × 220 mm · imagined edition",
-        theme: "Figma · a shared visual language",
-        motif: "Connected modules",
-        motifKey: "modules",
-        paletteLabel: "Vermilion · plum · blush",
-        color: "#c83222",
-        foil: "#efb0aa",
-        palette: {
-          paper: "#a62c21",
-          paperDeep: "#7f1e17",
-          paperPale: "#ffe0d5",
-          ink: "#fff0e8",
-          inkSoft: "#e9bbb2",
-          wall: "#a62c21",
-          shelf: "#432016",
-          shelfDark: "#1f0d08",
-          light: "#ffd1bc",
-          fill: "#d66d66"
-        },
-        width: 1,
-        height: 1.48,
-        depth: 0.3,
-        chapters: ["Frames", "Components", "Common language"],
-        seed: 55
-      },
-      {
-        id: "framer",
-        title: "Framer",
-        roman: "VI",
-        discipline: "Interactive composition",
-        note: "Structure becomes rhythm when the page begins to move.",
-        deck: "A studio notebook for Framer: compose responsive pages directly in the medium, then tune type, layout, and interaction until motion feels native to the structure.",
-        binding: "Coral cloth · copper foil",
-        format: "146 × 224 mm · imagined edition",
-        theme: "Framer · composition through motion",
-        motif: "Folded frames",
-        motifKey: "frames",
-        paletteLabel: "Coral · pink · oxblood",
-        color: "#da3b2f",
-        foil: "#ff8eab",
-        palette: {
-          paper: "#ae2830",
-          paperDeep: "#7f1822",
-          paperPale: "#ffe0df",
-          ink: "#fff0e9",
-          inkSoft: "#efb9b4",
-          wall: "#ae2830",
-          shelf: "#402016",
-          shelfDark: "#1d0d08",
-          light: "#ffc3bb",
-          fill: "#e46d78"
-        },
-        width: 0.96,
-        height: 1.57,
-        depth: 0.24,
-        chapters: ["Structure", "Rhythm", "Responsive motion"],
-        seed: 66
-      },
-      {
-        id: "xcode",
-        title: "Xcode",
-        roman: "VII",
-        discipline: "Native making",
-        note: "A measured path from blueprint to living device.",
-        deck: "A technical folio for making with Xcode: shape the Swift interface, compile against the platform, inspect the runtime, and refine until the result feels native.",
-        binding: "Icy-cyan cloth · aluminum foil",
-        format: "158 × 232 mm · imagined edition",
-        theme: "Xcode · blueprint into native form",
-        motif: "Drafting compass",
-        motifKey: "compass",
-        paletteLabel: "Icy cyan · navy · aluminum",
-        color: "#78a7bd",
-        foil: "#e4e7e5",
-        palette: {
-          paper: "#7ea5b7",
-          paperDeep: "#5e8699",
-          paperPale: "#e6f0f2",
-          ink: "#102a36",
-          inkSoft: "#274b5a",
-          wall: "#7ea5b7",
-          shelf: "#382017",
-          shelfDark: "#1b0e09",
-          light: "#eef5f2",
-          fill: "#add1df"
-        },
-        width: 1.12,
-        height: 1.63,
-        depth: 0.28,
-        chapters: ["Blueprint", "Build", "Runtime"],
-        seed: 77
       }
     ];
 
@@ -2034,6 +2311,8 @@
     const detailTheme = document.querySelector("#detail-theme");
     const detailMotif = document.querySelector("#detail-motif");
     const liveRegion = document.querySelector("#live-region");
+    let roomBackdropMesh = null;
+    let roomFloorMesh = null;
     const pointerLabel = document.querySelector("#pointer-label");
     const pointerLabelIndex = document.querySelector("#pointer-label-index");
     const pointerLabelTitle = document.querySelector("#pointer-label-title");
@@ -2408,9 +2687,54 @@
 
     function makeCoverTexture(book) {
       const canvasTexture = document.createElement("canvas");
-      canvasTexture.width = 768;
-      canvasTexture.height = 1152;
+      canvasTexture.width = 1024;
+      canvasTexture.height = 1536;
       const ctx = canvasTexture.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      const BOOK_CUSTOM_COVERS = {
+        codex: "/images/books/cinema.webp",
+        "claude-code": "/images/books/politics.webp",
+        cursor: "/images/books/personal.webp"
+      };
+      const customCoverUrl = BOOK_CUSTOM_COVERS[book.id];
+      const edgeShade = ctx.createLinearGradient(0, 0, canvasTexture.width, 0);
+      edgeShade.addColorStop(0, "rgba(0,0,0,0.16)");
+      edgeShade.addColorStop(0.055, "rgba(255,255,255,0.015)");
+      edgeShade.addColorStop(0.93, "rgba(255,255,255,0)");
+      edgeShade.addColorStop(1, "rgba(0,0,0,0.1)");
+
+      if (customCoverUrl) {
+        ctx.fillStyle = book.color || "#1c1917";
+        ctx.fillRect(0, 0, canvasTexture.width, canvasTexture.height);
+        ctx.fillStyle = edgeShade;
+        ctx.fillRect(0, 0, canvasTexture.width, canvasTexture.height);
+
+        const texture = configureCanvasTexture(new THREE.CanvasTexture(canvasTexture));
+        const customCover = new Image();
+        customCover.decoding = "async";
+        customCover.onload = () => {
+          const scale = Math.max(
+            canvasTexture.width / customCover.width,
+            canvasTexture.height / customCover.height
+          );
+          const drawW = customCover.width * scale;
+          const drawH = customCover.height * scale;
+          const drawX = (canvasTexture.width - drawW) * 0.5;
+          const drawY = (canvasTexture.height - drawH) * 0.5;
+          ctx.clearRect(0, 0, canvasTexture.width, canvasTexture.height);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(customCover, drawX, drawY, drawW, drawH);
+          ctx.fillStyle = edgeShade;
+          ctx.fillRect(0, 0, canvasTexture.width, canvasTexture.height);
+          texture.needsUpdate = true;
+          requestFrame();
+        };
+        customCover.src = customCoverUrl;
+        return texture;
+      }
 
       if (coverAtlasReady) {
         const [sourceX, sourceY, sourceWidth, sourceHeight] = COVER_CROPS[BOOKS.indexOf(book)];
@@ -2426,14 +2750,8 @@
           canvasTexture.height
         );
 
-        const edgeShade = ctx.createLinearGradient(0, 0, canvasTexture.width, 0);
-        edgeShade.addColorStop(0, "rgba(0,0,0,0.16)");
-        edgeShade.addColorStop(0.055, "rgba(255,255,255,0.015)");
-        edgeShade.addColorStop(0.93, "rgba(255,255,255,0)");
-        edgeShade.addColorStop(1, "rgba(0,0,0,0.1)");
         ctx.fillStyle = edgeShade;
         ctx.fillRect(0, 0, canvasTexture.width, canvasTexture.height);
-
         return configureCanvasTexture(new THREE.CanvasTexture(canvasTexture));
       }
 
@@ -2477,7 +2795,7 @@
       ctx.textBaseline = "middle";
       ctx.font = '500 18px Inter, "Helvetica Neue", Arial, sans-serif';
       ctx.letterSpacing = "4px";
-      ctx.fillText(`WORKING VOLUMES  /  ${book.roman}`, canvasTexture.width / 2, 92);
+      ctx.fillText(`RAVI KISHAN  /  ${book.roman}`, canvasTexture.width / 2, 92);
 
       const titleSize = book.title.length > 10 ? 72 : 88;
       ctx.font = `400 ${titleSize}px "Iowan Old Style", Baskerville, Georgia, serif`;
@@ -2496,6 +2814,11 @@
       const index = BOOKS.indexOf(book) + 1;
 
       ctx.clearRect(0, 0, foilCanvas.width, foilCanvas.height);
+
+      // Books using full custom cover artwork already include their printed titles.
+      if (book.id === "codex" || book.id === "claude-code" || book.id === "cursor") {
+        return configureCanvasTexture(new THREE.CanvasTexture(foilCanvas));
+      }
       ctx.fillStyle = "#ffffff";
       ctx.strokeStyle = "#ffffff";
       ctx.textAlign = "left";
@@ -2503,7 +2826,7 @@
 
       ctx.font = '500 15px Inter, "Helvetica Neue", Arial, sans-serif';
       ctx.letterSpacing = "2.8px";
-      ctx.fillText(`WORKING VOLUMES  /  ${pad(index)}`, 58, 70);
+      ctx.fillText(`RAVI KISHAN  /  ${pad(index)}`, 58, 70);
       ctx.globalAlpha = 0.7;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -2565,7 +2888,11 @@
       });
     }
 
+    let sharedClothSurfaceMaps = null;
+
     function makeClothSurfaceMaps(book) {
+      if (sharedClothSurfaceMaps) return sharedClothSurfaceMaps;
+
       const size = 256;
       const heightField = new Float32Array(size * size);
       const normalCanvas = document.createElement("canvas");
@@ -2618,7 +2945,7 @@
 
       const configureWeaveMap = (canvas, suffix) => {
         const texture = new THREE.CanvasTexture(canvas);
-        texture.name = `${book.id}-${suffix}`;
+        texture.name = `shared-${suffix}`;
         texture.wrapS = THREE.RepeatWrapping;
         texture.wrapT = THREE.RepeatWrapping;
         texture.repeat.set(5, 8);
@@ -2628,10 +2955,11 @@
         });
       };
 
-      return {
+      sharedClothSurfaceMaps = {
         normal: configureWeaveMap(normalCanvas, "cloth-normal"),
         roughness: configureWeaveMap(roughnessCanvas, "cloth-roughness")
       };
+      return sharedClothSurfaceMaps;
     }
 
     function makeEmbossMap(sourceTexture, name) {
@@ -2649,41 +2977,53 @@
       });
     }
 
+    let sharedPaperBaseCanvas = null;
+
     function drawPaperSurface(ctx, width, height, random) {
-      ctx.fillStyle = "#e8e1d3";
-      ctx.fillRect(0, 0, width, height);
+      if (!sharedPaperBaseCanvas) {
+        const base = document.createElement("canvas");
+        base.width = 512;
+        base.height = 768;
+        const bctx = base.getContext("2d");
+        bctx.fillStyle = "#e8e1d3";
+        bctx.fillRect(0, 0, base.width, base.height);
 
-      const paperWash = ctx.createLinearGradient(0, 0, width, height);
-      paperWash.addColorStop(0, "rgba(255,255,255,0.22)");
-      paperWash.addColorStop(0.42, "rgba(255,255,255,0.035)");
-      paperWash.addColorStop(1, "rgba(103,87,64,0.08)");
-      ctx.fillStyle = paperWash;
-      ctx.fillRect(0, 0, width, height);
+        const paperWash = bctx.createLinearGradient(0, 0, base.width, base.height);
+        paperWash.addColorStop(0, "rgba(255,255,255,0.22)");
+        paperWash.addColorStop(0.42, "rgba(255,255,255,0.035)");
+        paperWash.addColorStop(1, "rgba(103,87,64,0.08)");
+        bctx.fillStyle = paperWash;
+        bctx.fillRect(0, 0, base.width, base.height);
 
-      for (let fiber = 0; fiber < 2400; fiber += 1) {
-        const x = random() * width;
-        const y = random() * height;
-        const length = 5 + random() * 34;
-        const lightFiber = random() > 0.44;
-        ctx.strokeStyle = lightFiber
-          ? `rgba(255,255,255,${0.025 + random() * 0.045})`
-          : `rgba(92,76,55,${0.018 + random() * 0.035})`;
-        ctx.lineWidth = 0.45 + random() * 0.65;
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(
-          Math.min(width, x + length),
-          y + (random() - 0.5) * 2.2
-        );
-        ctx.stroke();
+        for (let fiber = 0; fiber < 2400; fiber += 1) {
+          const x = random() * base.width;
+          const y = random() * base.height;
+          const length = 5 + random() * 34;
+          const lightFiber = random() > 0.44;
+          bctx.strokeStyle = lightFiber
+            ? `rgba(255,255,255,${0.025 + random() * 0.045})`
+            : `rgba(92,76,55,${0.018 + random() * 0.035})`;
+          bctx.lineWidth = 0.45 + random() * 0.65;
+          bctx.beginPath();
+          bctx.moveTo(x, y);
+          bctx.lineTo(
+            Math.min(base.width, x + length),
+            y + (random() - 0.5) * 2.2
+          );
+          bctx.stroke();
+        }
+
+        for (let fleck = 0; fleck < 1200; fleck += 1) {
+          const tone = Math.round(112 + random() * 94);
+          bctx.fillStyle = `rgba(${tone},${tone - 5},${tone - 13},${0.016 + random() * 0.025})`;
+          const size = 0.5 + random() * 1.1;
+          bctx.fillRect(random() * base.width, random() * base.height, size, size);
+        }
+
+        sharedPaperBaseCanvas = base;
       }
 
-      for (let fleck = 0; fleck < 1200; fleck += 1) {
-        const tone = Math.round(112 + random() * 94);
-        ctx.fillStyle = `rgba(${tone},${tone - 5},${tone - 13},${0.016 + random() * 0.025})`;
-        const size = 0.5 + random() * 1.1;
-        ctx.fillRect(random() * width, random() * height, size, size);
-      }
+      ctx.drawImage(sharedPaperBaseCanvas, 0, 0, width, height);
     }
 
     function makePaperFaceTexture(book, printed = false) {
@@ -2796,19 +3136,296 @@
       return texture;
     }
 
+    const CODEX_CINEMA_PAGES = [
+      {
+        year: "2026",
+        title: "Mirzapur: The Film",
+        subtitle: "Hindi Theatrical Release",
+        imageUrl: "/images/cinema/mirzapur-2026.webp",
+        description: "Continues his big-screen momentum in Hindi cinema’s major 2026 theatrical release."
+      },
+      {
+        year: "2026",
+        title: "Peddi",
+        subtitle: "Telugu Theatrical Release",
+        imageUrl: "/images/cinema/peddi-2026.webp",
+        description: "Returns to Telugu cinema in a powerhouse role in the 2026 pan-India release Peddi."
+      },
+      {
+        year: "2024",
+        title: "Laapataa Ladies",
+        subtitle: "Filmfare & IIFA Winner",
+        imageUrl: "/images/cinema/laapataa.webp",
+        description: "Won both Filmfare and IIFA Best Supporting Actor awards for his razor-sharp performance as Inspector Shyam Manohar."
+      },
+      {
+        year: "2014",
+        title: "Race Gurram",
+        subtitle: "Telugu Blockbuster Antagonist",
+        imageUrl: "/images/cinema/race-gurram.webp",
+        description: "Redefined himself as Maddali Siva Reddy opposite Allu Arjun, becoming one of South Indian cinema’s most sought-after villains."
+      },
+      {
+        type: "list",
+        year: "1992–2024",
+        title: "Hindi Filmography",
+        subtitle: "Selected Notable Films",
+        footnote: "Selected highlights from 700+ career films across Indian cinema.",
+        items: [
+          "2024 · Laapataa Ladies",
+          "2024 · Singham Again",
+          "2023 · Mission Raniganj",
+          "2020 · Sab Kushal Mangal",
+          "2019 · Batla House",
+          "2019 · Marjaavaan",
+          "2019 · Setters",
+          "2019 · Milan Talkies",
+          "2018 · Mukkabaaz",
+          "2017 · Lucknow Central",
+          "2016 · Global Baba",
+          "2015 · Miss Tanakpur Haazir Ho",
+          "2013 · Bullet Raja",
+          "2013 · Bajatey Raho",
+          "2012 · Agent Vinod",
+          "2012 · Dangerous Ishhq",
+          "2011 · Tanu Weds Manu",
+          "2011 · Mohalla Assi",
+          "2010 · Raavan",
+          "2010 · Well Done Abba",
+          "2009 · Luck",
+          "2008 · Welcome to Sajjanpur",
+          "2006 · Phir Hera Pheri",
+          "2003 · Tere Naam",
+          "2000 · Hera Pheri",
+          "1999 · Aaya Toofan",
+          "1998 · Keemat / Kudrat",
+          "1996 · Army",
+          "1992 · Pitambar"
+        ]
+      },
+      {
+        type: "list",
+        year: "2003–2025",
+        title: "Bhojpuri Filmography",
+        subtitle: "Revival & Blockbusters",
+        footnote: "Key titles that revived and defined modern Bhojpuri cinema.",
+        items: [
+          "2024 · Sangharsh 2",
+          "2018 · Bairi Kangana 2",
+          "2017 · Kashi Amarnath",
+          "2016 · Hamaar Swabhimaan",
+          "2015 · Pandit Ji Batain Na Byah 2",
+          "2014 · Yodha",
+          "2013 · Dhamaal Kaila Raja",
+          "2012 · Kaisan Piyawa Ke Charittar",
+          "2011 · Piyawa Bada Satawela",
+          "2011 · Bihari Mafia",
+          "2010 · Devra Bada Satawela",
+          "2009 · Rangbaaz Daroga",
+          "2008 · Biwi No. 1",
+          "2007 · Gabbar Singh",
+          "2007 · Balma 420",
+          "2006 · Ganga",
+          "2006 · Dharti Kahe Pukar Ke",
+          "2005 · Pandit Ji Batai Na Biah",
+          "2005 · Dulha Milal Dildar",
+          "2005 · Hum Balbrahmachari",
+          "2004 · Sasura Bada Paisawala",
+          "2003 · Saiyan Hamaar"
+        ]
+      },
+      {
+        type: "list",
+        year: "2014–2026",
+        title: "Telugu & South Cinema",
+        subtitle: "Pan-India & Regional",
+        footnote: "Notable Telugu, Kannada, and Tamil theatrical appearances.",
+        items: [
+          "2026 · Peddi (Telugu)",
+          "2022 · Hero (Telugu)",
+          "2019 · Sye Raa Narasimha Reddy",
+          "2019 · 90ML (Telugu)",
+          "2019 · Pogaru (Kannada)",
+          "2018 · MLA (Telugu)",
+          "2018 · Saakshyam (Telugu)",
+          "2017 · Nene Raju Nene Mantri",
+          "2017 · Radha (Telugu)",
+          "2017 · Lie (Telugu)",
+          "2017 · Hebbuli (Kannada)",
+          "2017 · Okka Kshanam (Telugu)",
+          "2016 · Supreme (Telugu)",
+          "2016 · Sarrainodu (Telugu)",
+          "2015 · Kick 2 (Telugu)",
+          "2014 · Race Gurram (Telugu)"
+        ]
+      },
+      {
+        type: "list",
+        year: "2018–2026",
+        title: "Web Series & OTT",
+        subtitle: "Digital & Streaming Archive",
+        footnote: "Over three decades · 700+ films across Hindi, Bhojpuri & South.",
+        items: [
+          "2024 · Mamla Legal Hai (Netflix)",
+          "2022 · Khakee: Bihar Chapter",
+          "2021 · Matsya Kaand (MX Player)",
+          "2020 · Hasmukh (Netflix)",
+          "2018 · Rangbaaz (ZEE5)",
+          "— Early Classics —",
+          "2002 · Marshal",
+          "2001 · Jaaniya",
+          "1999 · Hum Tum Pe Marte Hain",
+          "1997 · Agnee Morcha",
+          "1996 · Laalchee",
+          "1994 · Aag Aur Chingari",
+          "1994 · Udhaar Ki Zindagi",
+          "1994 · Zakhmi Dil",
+          "1992 · Pitambar (Debut)"
+        ]
+      }
+    ];
+
+    const POLITICS_PAGES = [
+      {
+        year: "2025",
+        title: "Sansad Ratna Award",
+        subtitle: "Parliamentary Excellence",
+        imageUrl: "/images/politics/sansad-ratna-2025.webp",
+        description: "Honored for exemplary parliamentary output—raising 120+ Lok Sabha questions and introducing 3 Private Member’s Bills, including Bhojpuri recognition."
+      },
+      {
+        year: "2024",
+        title: "Second Term Mandate",
+        subtitle: "Re-elected MP — Gorakhpur",
+        imageUrl: "/images/politics/gorakhpur-2024.webp",
+        description: "Retained Gorakhpur in the 2024 general election with 5,85,834 votes (50.75% share), continuing regional infrastructure growth."
+      },
+      {
+        year: "2021",
+        title: "UP Gaurav Samman",
+        subtitle: "State Honor for Public Service",
+        imageUrl: "/images/politics/up-gaurav-2021.webp",
+        description: "Conferred the Uttar Pradesh Gaurav Samman by the Government of Uttar Pradesh for his contributions to culture and public service."
+      },
+      {
+        year: "2019",
+        title: "Gorakhpur Victory",
+        subtitle: "Member of Parliament — 1st Term",
+        imageUrl: "/images/politics/gorakhpur-2019.webp",
+        description: "Elected MP from Gorakhpur with 7,17,122 votes and a massive 3,01,664-vote margin."
+      },
+      {
+        year: "2019–2025",
+        title: "Khel Mahakumbh",
+        subtitle: "Sports & Youth Initiative",
+        imageUrl: "/images/khel-mahakumbh.webp",
+        description: "A massive grassroots sports and folk-culture movement promoting wrestling, kabaddi, hockey, and local arts across Gorakhpur."
+      },
+      {
+        year: "2019–2025",
+        title: "Gorakhpur Vision",
+        subtitle: "Digital & Cultural Heritage",
+        imageUrl: "/images/gorakhpur-initiative.webp",
+        description: "Channeling parliamentary representation into digital empowerment, regional infrastructure, and cultural heritage across Purvanchal."
+      },
+      {
+        year: "2017",
+        title: "Joining BJP",
+        subtitle: "New Political Chapter",
+        imageUrl: "/images/politics/bjp-2017.webp",
+        description: "Joined the Bharatiya Janata Party (BJP) in February 2017, aligning with a vision for Purvanchal’s development."
+      },
+      {
+        year: "2014",
+        title: "Entered Politics",
+        subtitle: "Public Life — Jaunpur",
+        imageUrl: "/images/politics/inc-2014.webp",
+        description: "Stepped into public life ahead of the 2014 general election, contesting from his ancestral Jaunpur constituency in Uttar Pradesh."
+      }
+    ];
+
+    const PERSONAL_PAGES = [
+      {
+        year: "2026",
+        title: "Discipline & Fitness",
+        subtitle: "Daily Strength & Balance",
+        imageUrl: "/images/personal/fitness-faith.webp",
+        description: "Balances a demanding film and parliamentary schedule with daily physical fitness, spirituality, and unwavering humility."
+      },
+      {
+        year: "2023",
+        title: "Ishita in the Army",
+        subtitle: "A Father’s Proudest Moment",
+        imageUrl: "/images/personal/ishita-army.webp",
+        description: "His daughter Ishita, an accomplished NCC cadet, joined the Indian Army under the Agnipath scheme in June 2023."
+      },
+      {
+        year: "1969–2026",
+        title: "The Soft Boy",
+        subtitle: "A Personal Chronicle",
+        imageUrl: "/images/portrait.webp",
+        description: "Behind three decades of cinema and Parliament stands a grounded story of resilience, family love, and quiet faith."
+      },
+      {
+        year: "FAITH",
+        title: "Spiritual Grounding",
+        subtitle: "Purvanchal Values",
+        imageUrl: "/images/official-portrait.webp",
+        description: "Deep devotion to Lord Shiva and Purvanchal’s cultural traditions anchors every step of his public journey."
+      },
+      {
+        year: "FAMILY",
+        title: "Four Children",
+        subtitle: "Riva, Tanishk, Ishita & Saksham",
+        imageUrl: "/images/personal/priti-family-2.webp",
+        description: "Raised four children with grounded values, keeping family at the center of both stardom and public service."
+      },
+      {
+        year: "1993",
+        title: "Preeti Shukla",
+        subtitle: "Marriage & Foundation",
+        imageUrl: "/images/personal/priti-family.webp",
+        description: "Married Preeti Shukla on December 10, 1993. Together they built a lifelong partnership rooted in warmth and devotion."
+      },
+      {
+        year: "1980s",
+        title: "Ramlila & Dreams",
+        subtitle: "Early Artistic Calling",
+        imageUrl: "/images/cinema/pitambar.webp",
+        description: "Shaped by early struggle in Jaunpur and Mumbai, he left home with ₹500 to pursue his dream on the silver screen."
+      },
+      {
+        year: "1969",
+        title: "Kerakat Roots",
+        subtitle: "Mumbai & Jaunpur, UP",
+        imageUrl: "/images/personal/kerakat-roots.webp",
+        description: "Born Ravindra Shyamnarayan Shukla on July 17, 1969. Raised in Kerakat, Jaunpur, he first discovered his voice on village Ramlila stages."
+      }
+    ];
+
+    const BOOK_CUSTOM_PAGES = {
+      codex: CODEX_CINEMA_PAGES,
+      "claude-code": POLITICS_PAGES,
+      cursor: PERSONAL_PAGES
+    };
+
     function makeInteriorPageTextures(book) {
       const pageCount = 8;
-      const inkColor = new THREE.Color(book.color).lerp(new THREE.Color(0x211b16), 0.62);
+      const inkColor = new THREE.Color(book.color).lerp(new THREE.Color(0x140f0b), 0.86);
       const ink = `#${inkColor.getHexString()}`;
 
       return Array.from({ length: pageCount }, (_, pageIndex) => {
         const canvas = document.createElement("canvas");
+        const customPages = BOOK_CUSTOM_PAGES[book.id];
+        const isListPage = Boolean(customPages && customPages[pageIndex]?.type === "list");
         const logicalWidth = 512;
         const logicalHeight = 768;
-        canvas.width = 384;
-        canvas.height = 576;
+        canvas.width = 768;
+        canvas.height = 1152;
         const ctx = canvas.getContext("2d");
-        ctx.scale(0.75, 0.75);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.scale(1.5, 1.5);
         const random = seededRandom(hashSeed(`${book.id}-leaf-${pageIndex}`) + book.seed);
         drawPaperSurface(ctx, logicalWidth, logicalHeight, random);
         ctx.fillStyle = ink;
@@ -2816,17 +3433,110 @@
         ctx.textAlign = "left";
         ctx.textBaseline = "alphabetic";
 
-        ctx.globalAlpha = 0.58;
-        ctx.font = '500 10px Inter, "Helvetica Neue", Arial, sans-serif';
-        ctx.letterSpacing = "1.8px";
-        ctx.fillText(`WORKING VOLUMES  /  ${book.roman}`, 48, 48);
+        ctx.globalAlpha = 0.72;
+        ctx.font = '600 11px Inter, "Helvetica Neue", Arial, sans-serif';
+        ctx.letterSpacing = "1.6px";
+        ctx.fillText(`RAVI KISHAN  /  ${book.roman}`, 44, 48);
         ctx.textAlign = "right";
-        ctx.fillText(pad(pageIndex + 1), logicalWidth - 48, 48);
+        ctx.fillText(pad(pageIndex + 1), logicalWidth - 44, 48);
         ctx.textAlign = "left";
-        ctx.fillRect(48, 64, logicalWidth - 96, 1);
+        ctx.fillRect(44, 62, logicalWidth - 88, 1.2);
         ctx.globalAlpha = 1;
 
-        if (pageIndex === 0) {
+        let customPageEntry = null;
+        if (customPages) {
+          const entry = customPages[pageIndex];
+          customPageEntry = entry;
+          if (entry && entry.type === "list") {
+            const accentInk = new THREE.Color(book.foil || book.color)
+              .lerp(new THREE.Color(0x2d1709), 0.56);
+            const accentHex = `#${accentInk.getHexString()}`;
+            ctx.fillStyle = accentHex;
+            ctx.globalAlpha = 0.96;
+            ctx.font = '600 11.5px Inter, "Helvetica Neue", Arial, sans-serif';
+            ctx.letterSpacing = "1.5px";
+            ctx.fillText(`${entry.year}  ·  ${entry.subtitle.toUpperCase()}`, 44, 94);
+
+            ctx.fillStyle = ink;
+            ctx.globalAlpha = 1;
+            ctx.font = '600 33px "Iowan Old Style", Baskerville, Georgia, serif';
+            ctx.letterSpacing = "0px";
+            ctx.fillText(entry.title, 44, 136);
+
+            ctx.fillStyle = accentHex;
+            ctx.globalAlpha = 0.6;
+            ctx.fillRect(44, 150, 76, 2);
+
+            const items = entry.items || [];
+            const half = Math.ceil(items.length / 2);
+            const colWidth = 212;
+            const startY = 186;
+            const rowGap = items.length > 22 ? 28 : 32;
+            ctx.fillStyle = ink;
+            ctx.font = '600 12.5px Inter, "Helvetica Neue", Arial, sans-serif';
+            ctx.letterSpacing = "0.1px";
+
+            items.forEach((label, idx) => {
+              const col = idx < half ? 0 : 1;
+              const row = col === 0 ? idx : idx - half;
+              const x = 44 + col * colWidth;
+              const y = startY + row * rowGap;
+              if (label.startsWith("—")) {
+                ctx.fillStyle = accentHex;
+                ctx.globalAlpha = 0.96;
+                ctx.fillText(label.replaceAll("—", "").trim().toUpperCase(), x, y);
+              } else {
+                ctx.fillStyle = ink;
+                ctx.globalAlpha = 0.95;
+                ctx.fillText(label, x, y, colWidth - 10);
+              }
+            });
+
+            if (entry.footnote) {
+              ctx.fillStyle = accentHex;
+              ctx.globalAlpha = 0.88;
+              ctx.font = 'italic 500 13px "Iowan Old Style", Baskerville, Georgia, serif';
+              ctx.fillText(entry.footnote, 44, logicalHeight - 64);
+            }
+          } else if (entry) {
+            const accentInk = new THREE.Color(book.foil || book.color)
+              .lerp(new THREE.Color(0x2d1709), 0.56);
+            const accentHex = `#${accentInk.getHexString()}`;
+            ctx.fillStyle = accentHex;
+            ctx.globalAlpha = 0.96;
+            ctx.font = '600 12.5px Inter, "Helvetica Neue", Arial, sans-serif';
+            ctx.letterSpacing = "1.5px";
+            ctx.fillText(`${entry.year}  ·  ${entry.subtitle.toUpperCase()}`, 44, 98);
+
+            ctx.fillStyle = ink;
+            ctx.globalAlpha = 1;
+            ctx.font = `600 ${entry.title.length > 14 ? 34 : 40}px "Iowan Old Style", Baskerville, Georgia, serif`;
+            ctx.letterSpacing = "0px";
+            drawWrappedCanvasText(ctx, entry.title, 44, 146, 20, 44, 2);
+
+            ctx.fillStyle = accentHex;
+            ctx.globalAlpha = 0.6;
+            ctx.fillRect(44, 178, 76, 2);
+
+            const imgX = 44;
+            const imgY = 198;
+            const imgW = 424;
+            const imgH = 266;
+            ctx.save();
+            ctx.fillStyle = accentHex;
+            ctx.globalAlpha = 0.1;
+            ctx.fillRect(imgX, imgY, imgW, imgH);
+            ctx.strokeStyle = accentHex;
+            ctx.globalAlpha = 0.45;
+            ctx.strokeRect(imgX, imgY, imgW, imgH);
+            ctx.restore();
+
+            ctx.fillStyle = ink;
+            ctx.globalAlpha = 0.96;
+            ctx.font = '500 22px "Iowan Old Style", Baskerville, Georgia, serif';
+            drawWrappedCanvasText(ctx, entry.description, 44, 506, 33, 30, 7);
+          }
+        } else if (pageIndex === 0) {
           ctx.font = '500 12px Inter, "Helvetica Neue", Arial, sans-serif';
           ctx.letterSpacing = "2.3px";
           ctx.fillText(book.discipline.toUpperCase(), 54, 174);
@@ -2928,7 +3638,7 @@
           ctx.font = '400 18px "Iowan Old Style", Baskerville, Georgia, serif';
           drawWrappedCanvasText(
             ctx,
-            `${book.binding}. ${book.format}. Conceived as an original editorial study for Working Volumes.`,
+            `${book.binding}. ${book.format}. Part of the official Ravi Kishan interactive chronicle archive.`,
             54,
             306,
             44,
@@ -2948,6 +3658,35 @@
           anisotropy: 16
         });
         texture.name = `${book.id}-interior-page-${pageIndex + 1}`;
+        if (customPageEntry?.imageUrl) {
+          const img = new Image();
+          img.decoding = "async";
+          img.onload = () => {
+            const imgX = 44;
+            const imgY = 198;
+            const imgW = 424;
+            const imgH = 266;
+            const scale = Math.max(imgW / img.width, imgH / img.height);
+            const drawW = img.width * scale;
+            const drawH = img.height * scale;
+            const drawX = imgX + (imgW - drawW) * 0.5;
+            const drawY = imgY + (imgH - drawH) * 0.25;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(imgX, imgY, imgW, imgH);
+            ctx.clip();
+            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+            ctx.restore();
+            ctx.save();
+            ctx.strokeStyle = ink;
+            ctx.globalAlpha = 0.32;
+            ctx.strokeRect(imgX, imgY, imgW, imgH);
+            ctx.restore();
+            texture.needsUpdate = true;
+            requestFrame();
+          };
+          img.src = customPageEntry.imageUrl;
+        }
         return texture;
       });
     }
@@ -3232,7 +3971,7 @@
 
       ctx.font = '500 16px Inter, "Helvetica Neue", Arial, sans-serif';
       ctx.letterSpacing = "3px";
-      ctx.fillText(`WORKING VOLUMES  /  ${book.roman}`, 68, 82);
+      ctx.fillText(`RAVI KISHAN  /  ${book.roman}`, 68, 82);
       ctx.globalAlpha = 0.72;
       ctx.fillRect(68, 108, 176, 2);
       ctx.globalAlpha = 1;
@@ -3328,7 +4067,7 @@
       const clothBumpTexture = makeClothBumpTexture(book);
       const clothSurfaceMaps = makeClothSurfaceMaps(book);
       const paperFaceTexture = makePaperFaceTexture(book);
-      const interiorPageTextures = makeInteriorPageTextures(book);
+      const interiorPageTextures = new Array(8).fill(null);
       const endpaperTexture = makeEndpaperTexture(book);
       const pageEdgeTextures = makePageEdgeTextures(book);
       const spineTexture = makeSpineTexture(book);
@@ -3489,9 +4228,9 @@
       });
       const pageMaterial = createFadeMaterial(shared.page);
       const headbandMaterial = createFadeMaterial(shared.headband);
-      const interiorPageMaterials = interiorPageTextures.map((texture) => {
+      const interiorPageMaterials = interiorPageTextures.map(() => {
         const material = createFadeMaterial(shared.pageSheet);
-        material.map = texture;
+        material.map = paperFaceTexture;
         material.bumpMap = paperFaceTexture;
         material.bumpScale = 0.0012;
         material.roughness = 0.96;
@@ -3960,6 +4699,8 @@
         clothSurfaceMaps,
         paperFaceTexture,
         interiorPageTextures,
+        interiorPageMaterials,
+        interiorPagesReady: false,
         endpaperTexture,
         pageEdgeTextures,
         spineTexture,
@@ -4024,9 +4765,9 @@
       const narrow = viewWidth < 820;
       shelfCameraPosition.set(0, narrow ? 2.02 : 1.92, narrow ? 8.7 : 8.1);
       shelfCameraTarget.set(0, narrow ? 1.57 : 1.55, 0);
-      inspectPosition.set(narrow ? 0 : -2.25, narrow ? 2.3 : 1.56, narrow ? 0.15 : 0);
-      inspectCameraPosition.set(narrow ? 0 : -0.52, narrow ? 2.46 : 1.78, narrow ? 5.7 : 5.25);
-      inspectCameraTarget.copy(inspectPosition);
+      inspectPosition.set(narrow ? 0.18 : -2.25, narrow ? 2.02 : 1.56, narrow ? 0.12 : 0);
+      inspectCameraPosition.set(narrow ? -0.18 : -0.52, narrow ? 1.62 : 1.78, narrow ? 6.15 : 5.25);
+      inspectCameraTarget.set(narrow ? -0.18 : inspectPosition.x, narrow ? 1.48 : inspectPosition.y, inspectPosition.z);
 
       if (narrow) {
         detailViewOffsetX = 0;
@@ -4045,7 +4786,7 @@
     }
 
     function getInspectScale() {
-      if (!activeBook || viewWidth < 820) return 0.82;
+      if (!activeBook || viewWidth < 820) return 0.84;
       const distance = Math.abs(inspectCameraPosition.z - inspectPosition.z);
       const worldHeight = 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
       const pixelsPerWorld = viewHeight / Math.max(worldHeight, 0.001);
@@ -4112,6 +4853,7 @@
       floor.rotation.x = -Math.PI * 0.5;
       floor.position.y = -0.02;
       scene.add(floor);
+      roomFloorMesh = floor;
 
       const back = createMesh(shared.plane, new THREE.MeshStandardMaterial({
         color: 0xe9dfcb,
@@ -4121,6 +4863,7 @@
       back.scale.set(28, 14, 1);
       back.position.set(0, 5.5, -3.3);
       scene.add(back);
+      roomBackdropMesh = back;
 
       const shelf = createMesh(shared.box, shared.walnut, "walnut-shelf");
       shelf.scale.set(17, 0.28, 1.08);
@@ -4377,6 +5120,8 @@
     }
 
     function populateDetail(book) {
+      const artBackdrop = document.getElementById("detail-art-backdrop");
+      if (artBackdrop) artBackdrop.setAttribute("data-book", book.id);
       detailEyebrow.textContent = `Volume ${book.roman} · ${book.discipline}`;
       detailTitle.textContent = book.title;
       detailDeck.textContent = book.deck;
@@ -4387,6 +5132,33 @@
     }
 
     function getSpreadLabels(book) {
+      if (book.id === "codex") {
+        return [
+          "2026 · Mirzapur: The Film",
+          "2026–2024 · Peddi & Laapataa Ladies",
+          "2014 · Race Gurram & Hindi Index",
+          "Bhojpuri & South Filmography",
+          "Web Series, OTT & 1992 Classics"
+        ];
+      }
+      if (book.id === "claude-code") {
+        return [
+          "2025 · Sansad Ratna Award",
+          "2024–2021 · 2nd Term & UP Gaurav",
+          "2019 · Gorakhpur & Khel Mahakumbh",
+          "Gorakhpur Vision & 2017 BJP",
+          "2014 · Entered Politics"
+        ];
+      }
+      if (book.id === "cursor") {
+        return [
+          "2026 · Discipline & Fitness",
+          "2023 · Ishita & The Soft Boy",
+          "Spiritual Grounding & Family",
+          "1993–1980s · Preeti Shukla & Dreams",
+          "1969 · Kerakat Roots"
+        ];
+      }
       return [
         "Title page",
         `${book.chapters[0]} · Plate`,
@@ -4412,7 +5184,7 @@
       toggleBookButton.textContent = readingOpen ? "Close book" : "Open book";
       toggleBookButton.setAttribute("aria-pressed", String(readingOpen));
       detailMicrocopy.textContent = readingOpen
-        ? "Drag pages · Drag cover to close · Background to orbit"
+        ? "Click left/right or drag pages to turn · Background to orbit"
         : "Drag cover or click once to open · Background to orbit";
       previousPageButton.setAttribute(
         "aria-label",
@@ -4429,6 +5201,41 @@
 
       if (announce && activeBook && readingOpen) {
         liveRegion.textContent = `Page ${currentSpread + 1} of ${SPREAD_COUNT}: ${labels[currentSpread]}.`;
+      }
+
+      const mobileReader = document.getElementById("mobile-page-reader");
+      if (mobileReader) {
+        const customPages = BOOK_CUSTOM_PAGES[book.id];
+        if (readingOpen && customPages && mode === "detail") {
+          const indices = currentSpread === 0
+            ? [0]
+            : currentSpread === SPREAD_COUNT - 1
+              ? [7]
+              : [currentSpread * 2 - 1, currentSpread * 2];
+          const entries = indices.map((idx) => customPages[idx]).filter(Boolean);
+          mobileReader.innerHTML = entries.map((entry) => {
+            if (entry.type === "list") {
+              const lis = (entry.items || []).map((label) => {
+                if (label.startsWith("—")) {
+                  return `<li class="is-heading">${label.replaceAll("—", "").trim()}</li>`;
+                }
+                return `<li>${label}</li>`;
+              }).join("");
+              const footnote = entry.footnote
+                ? `<p class="mobile-page-meta" style="margin-top:6px;">${entry.footnote}</p>`
+                : "";
+              return `<div class="mobile-page-card"><div class="mobile-page-meta">${entry.year} · ${entry.subtitle}</div><div class="mobile-page-title">${entry.title}</div><ul class="mobile-page-list">${lis}</ul>${footnote}</div>`;
+            }
+            return `<div class="mobile-page-card"><div class="mobile-page-meta">${entry.year} · ${entry.subtitle}</div><div class="mobile-page-title">${entry.title}</div><p class="mobile-page-desc">${entry.description}</p></div>`;
+          }).join("");
+          mobileReader.hidden = false;
+          mobileReader.classList.add("is-active");
+          mobileReader.scrollTop = 0;
+        } else {
+          mobileReader.hidden = true;
+          mobileReader.classList.remove("is-active");
+          mobileReader.innerHTML = "";
+        }
       }
     }
 
@@ -4457,9 +5264,16 @@
         SPREAD_COUNT - 1
       );
       if (nextSpread === currentSpread) return;
+      ensureSpreadPages(activeBook, nextSpread);
       currentSpread = nextSpread;
       updatePageControls(true);
       requestFrame();
+      if (nextSpread + 1 < SPREAD_COUNT) {
+        const rig = activeBook;
+        window.setTimeout(() => {
+          if (!suspended && activeBook === rig) ensureSpreadPages(rig, nextSpread + 1);
+        }, 280);
+      }
     }
 
     function updateFlexiblePage(
@@ -5105,12 +5919,42 @@
       requestFrame();
     }
 
+    let lastPageTurnAt = 0;
+
+    function turnPageFromClientX(clientX, forcedDirection = 0) {
+      if (mode !== "detail" || !readingOpen || !activeBook) return;
+      const now = performance.now();
+      if (now - lastPageTurnAt < 350) return;
+
+      if (forcedDirection === 1 || forcedDirection === -1) {
+        lastPageTurnAt = now;
+        turnPage(forcedDirection);
+        return;
+      }
+
+      const rect = canvas.getBoundingClientRect();
+      let centerX = rect.left + rect.width * 0.5;
+      try {
+        activeBook.root.updateWorldMatrix(true, true);
+        const bookBox = new THREE.Box3().setFromObject(activeBook.root);
+        const projected = new THREE.Vector3();
+        bookBox.getCenter(projected);
+        projected.project(camera);
+        centerX = rect.left + (projected.x * 0.5 + 0.5) * rect.width;
+      } catch (_err) {
+        // Fallback to viewport center
+      }
+      lastPageTurnAt = now;
+      turnPage(clientX >= centerX ? 1 : -1);
+    }
+
     function onPagePointerEnd(event) {
       if (!pageDrag.active || event.pointerId !== pageDrag.pointerId) return;
       if (event.cancelable) event.preventDefault();
       event.stopImmediatePropagation();
       if (event.type === "pointerup") updatePageDragFromEvent(event);
       const dragKind = pageDrag.kind;
+      const clickedDirection = pageDrag.direction;
       const releaseDistance = Math.hypot(
         event.clientX - pageDrag.startX,
         event.clientY - pageDrag.startY
@@ -5119,12 +5963,19 @@
         && dragKind === "cover-open"
         && !pageDrag.committed
         && releaseDistance <= 12;
+      const shouldClickTurn = event.type === "pointerup"
+        && dragKind === "page"
+        && !pageDrag.committed
+        && releaseDistance <= 12;
       if (pageDrag.committed) {
         settlePageDrag(true);
       } else if (shouldClickOpen) {
         resetPageDrag();
         detailPress.allowClick = false;
         setReadingOpen(true);
+      } else if (shouldClickTurn) {
+        resetPageDrag();
+        turnPageFromClientX(event.clientX, clickedDirection);
       } else {
         if (dragKind === "cover-open") {
           detailPress.allowClick = false;
@@ -5175,7 +6026,92 @@
       }
     }
 
+    const shelfSwipe = {
+      active: false,
+      pointerId: null,
+      startX: 0,
+      startY: 0,
+      lastX: 0,
+      totalDx: 0,
+      isHorizontal: false,
+      suppressClickUntil: 0
+    };
+
+    function onShelfPointerDown(event) {
+      if (mode !== "hero" || event.button !== 0 || event.isPrimary === false) return;
+      if (event.target instanceof Element && event.target.closest("button, a, .browse-ui")) return;
+      shelfSwipe.active = true;
+      shelfSwipe.pointerId = event.pointerId;
+      shelfSwipe.startX = event.clientX;
+      shelfSwipe.startY = event.clientY;
+      shelfSwipe.lastX = event.clientX;
+      shelfSwipe.totalDx = 0;
+      shelfSwipe.isHorizontal = false;
+    }
+
+    function onShelfPointerMove(event) {
+      if (!shelfSwipe.active || event.pointerId !== shelfSwipe.pointerId) return;
+      if (mode !== "hero") {
+        shelfSwipe.active = false;
+        return;
+      }
+      const dxFromStart = event.clientX - shelfSwipe.startX;
+      const dyFromStart = event.clientY - shelfSwipe.startY;
+
+      if (!shelfSwipe.isHorizontal) {
+        if (Math.hypot(dxFromStart, dyFromStart) < 8) return;
+        if (Math.abs(dxFromStart) > Math.abs(dyFromStart)) {
+          shelfSwipe.isHorizontal = true;
+          shelfSwipe.lastX = event.clientX;
+          canvas.setPointerCapture?.(event.pointerId);
+        } else {
+          // Vertical scroll gesture — let parent page scroll cleanly
+          shelfSwipe.active = false;
+          return;
+        }
+      }
+
+      if (event.cancelable) event.preventDefault();
+      const stepX = event.clientX - shelfSwipe.lastX;
+      shelfSwipe.lastX = event.clientX;
+      shelfSwipe.totalDx += stepX;
+      targetPosition -= clamp(stepX * 0.0046, -0.45, 0.45);
+      wheelIdle = 0.25;
+      requestFrame();
+    }
+
+    function onShelfPointerEnd(event) {
+      if (!shelfSwipe.active || event.pointerId !== shelfSwipe.pointerId) return;
+      const wasHorizontal = shelfSwipe.isHorizontal;
+      const totalDx = shelfSwipe.totalDx;
+      shelfSwipe.active = false;
+      shelfSwipe.pointerId = null;
+      shelfSwipe.isHorizontal = false;
+      if (wasHorizontal) {
+        shelfSwipe.suppressClickUntil = performance.now() + 260;
+        if (Math.abs(totalDx) >= 36) {
+          targetPosition = Math.round(targetPosition + (totalDx < 0 ? 0.35 : -0.35));
+        } else {
+          targetPosition = Math.round(targetPosition);
+        }
+        wheelIdle = 0;
+        requestFrame();
+      }
+    }
+
     function onCanvasClick(event) {
+      if (performance.now() < shelfSwipe.suppressClickUntil) {
+        event.preventDefault();
+        return;
+      }
+      if (mode === "detail" && readingOpen && event.button === 0) {
+        if (pageDrag.active) return;
+        setPointerFromEvent(event);
+        if (!activeBookAtPointer()) return;
+        event.preventDefault();
+        turnPageFromClientX(event.clientX);
+        return;
+      }
       if (mode === "detail" && !readingOpen && event.button === 0) {
         if (!detailPress.allowClick) return;
         detailPress.allowClick = false;
@@ -5200,6 +6136,25 @@
       const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
       targetPosition += clamp(delta * 0.0022, -0.72, 0.72);
       wheelIdle = 0.14;
+      requestFrame();
+    }
+
+    function ensureSpreadPages(rig) {
+      ensureInteriorPages(rig);
+    }
+
+    function ensureInteriorPages(rig) {
+      if (!rig || rig.interiorPagesReady) return;
+      rig.interiorPagesReady = true;
+      const textures = makeInteriorPageTextures(rig.data);
+      for (let i = 0; i < textures.length; i += 1) {
+        rig.interiorPageTextures[i] = textures[i];
+        const mat = rig.interiorPageMaterials?.[i];
+        if (mat) {
+          mat.map = textures[i];
+          mat.needsUpdate = true;
+        }
+      }
       requestFrame();
     }
 
@@ -5311,7 +6266,10 @@
       controls.enabled = true;
       controls.enableDamping = !reducedMotion;
       controls.update();
-      updatePageControls(false);
+      ensureInteriorPages(activeBook);
+      setReadingOpen(true, true);
+      if (roomBackdropMesh) roomBackdropMesh.visible = false;
+      if (roomFloorMesh) roomFloorMesh.visible = false;
       experience.classList.remove("is-opening");
       closeButton.focus({ preventScroll: true });
     }
@@ -5415,6 +6373,8 @@
       applyClosingPose(1);
       shelfStage.attach(activeBook.root);
       snapRigToShelfSlot(activeBook, selectedIndex);
+      if (roomBackdropMesh) roomBackdropMesh.visible = true;
+      if (roomFloorMesh) roomFloorMesh.visible = true;
       activeBook.contactShadow.visible = true;
       controls.target.copy(shelfCameraTarget);
       browseUi.inert = false;
@@ -5620,7 +6580,7 @@
         renderer.shadowMap.needsUpdate = true;
         lastIdleRenderTime = time;
         renderer.render(scene, camera);
-      } else if (time - lastIdleRenderTime >= 32) {
+      } else if (time - lastIdleRenderTime >= 100) {
         lastIdleRenderTime = time;
         renderer.render(scene, camera);
       }
@@ -5637,8 +6597,8 @@
       viewWidth = window.innerWidth;
       viewHeight = window.innerHeight;
       configureResponsiveTargets();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, viewWidth < 820 ? 1.75 : 1.5));
       renderer.setSize(viewWidth, viewHeight, false);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, viewWidth < 820 ? 1.15 : 1.25));
       camera.aspect = viewWidth / viewHeight;
       camera.updateProjectionMatrix();
 
@@ -5791,18 +6751,34 @@
       reducedMotionQuery.removeEventListener("change", onReducedMotionChange);
 
       controls?.dispose();
+      const disposedTextures = new Set();
       scene?.traverse((object) => {
         object.geometry?.dispose();
         const materials = Array.isArray(object.material) ? object.material : [object.material];
         materials.filter(Boolean).forEach((material) => {
           Object.values(material).forEach((value) => {
-            if (value?.isTexture) value.dispose();
+            if (value?.isTexture && !disposedTextures.has(value)) {
+              disposedTextures.add(value);
+              value.dispose();
+            }
           });
           material.dispose();
         });
       });
+      sharedClothSurfaceMaps = null;
+      sharedPaperBaseCanvas = null;
       environmentTarget?.dispose();
       renderer?.dispose();
+    }
+
+    function yieldToMain() {
+      return new Promise((resolve) => {
+        if (typeof window.requestIdleCallback === "function") {
+          window.requestIdleCallback(() => resolve(), { timeout: 60 });
+        } else {
+          window.setTimeout(resolve, 0);
+        }
+      });
     }
 
     async function initialize() {
@@ -5817,12 +6793,7 @@
         // The system sans-serif fallback keeps the interface usable offline.
       }
 
-      try {
-        await coverAtlasImage.decode();
-        coverAtlasReady = true;
-      } catch (error) {
-        coverAtlasReady = false;
-      }
+      coverAtlasReady = false;
 
       try {
         renderer = new THREE.WebGLRenderer({
@@ -5847,6 +6818,9 @@
 
       scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(0xe9dfcb, 0.027);
+
+      await yieldToMain();
+
       const pmremGenerator = new THREE.PMREMGenerator(renderer);
       environmentTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
       scene.environment = environmentTarget.texture;
@@ -5875,16 +6849,20 @@
       controls.target.copy(shelfCameraTarget);
       controls.addEventListener("change", requestFrame);
 
+      await yieldToMain();
+
       RectAreaLightUniformsLib.init();
       addRoom();
       addLights();
       buildMarkers();
 
-      bookRigs = BOOKS.map((book, index) => {
-        const rig = createBookRig(book, index);
+      bookRigs = [];
+      for (let index = 0; index < BOOKS.length; index += 1) {
+        await yieldToMain();
+        const rig = createBookRig(BOOKS[index], index);
         shelfStage.add(rig.root);
-        return rig;
-      });
+        bookRigs.push(rig);
+      }
 
       updateSelection(0, true);
       resize();
@@ -5904,6 +6882,11 @@
       canvas.addEventListener("lostpointercapture", onPagePointerEnd, { capture: true });
       window.addEventListener("pointerup", onWindowPagePointerEnd);
       window.addEventListener("pointercancel", onWindowPagePointerEnd);
+      canvas.addEventListener("pointerdown", onShelfPointerDown);
+      canvas.addEventListener("pointermove", onShelfPointerMove);
+      canvas.addEventListener("pointerup", onShelfPointerEnd);
+      canvas.addEventListener("pointercancel", onShelfPointerEnd);
+      canvas.addEventListener("lostpointercapture", onShelfPointerEnd);
       experience.addEventListener("wheel", onWheel, { passive: false });
       canvas.addEventListener("webglcontextlost", handleContextLost);
       window.addEventListener("resize", resize);
@@ -5927,6 +6910,7 @@
       nextPageButton.addEventListener("click", () => turnPage(1));
       resetButton.addEventListener("click", resetInspectionView);
 
+      await yieldToMain();
       renderer.render(scene, camera);
       loading.hidden = true;
       experience.classList.add("webgl-ready");

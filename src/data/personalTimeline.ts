@@ -14,7 +14,6 @@ export const personalTimeline: TimelineEntry[] = [
     title: 'Marriage to Preeti Shukla',
     subtitle: 'Family & Foundation',
     imageUrl: '/images/personal/priti-family.webp',
-    secondaryImageUrl: '/images/personal/priti-family-2.webp',
     description:
       'Married Preeti Shukla on December 10, 1993. Together they raised four children—Riva, Tanishk, Ishita, and Saksham.',
   },

@@ -89,7 +89,7 @@ export const CompleteShelfSection = memo(function CompleteShelfSection({
         lastTouchX = x;
         if (Math.abs(dy) > Math.abs(dx)) {
           event.preventDefault();
-          onScrollRef.current(dy * 1.875);
+          onScrollRef.current(dy);
         }
       };
 

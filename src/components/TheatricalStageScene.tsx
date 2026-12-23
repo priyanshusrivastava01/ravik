@@ -82,11 +82,11 @@ const FRAGMENT_SHADER = `
     vec2 uv = vUv;
 
     // 5 rich editorial colours
-    vec3 c1 = paintTexture(vec3(0.957, 0.769, 0.188), uv, 1.0); // Marigold Yellow (#f4c430)
-    vec3 c2 = paintTexture(vec3(0.086, 0.231, 0.588), uv, 2.7); // Cobalt Blue (#163b96)
-    vec3 c3 = paintTexture(vec3(0.557, 0.765, 0.776), uv, 4.3); // Pale Teal (#8ec3c6)
-    vec3 c4 = paintTexture(vec3(0.784, 0.114, 0.145), uv, 6.1); // Cinema Crimson (#c81d25)
-    vec3 c5 = paintTexture(vec3(0.071, 0.086, 0.161), uv, 8.9); // Deep Midnight (#121629)
+    vec3 c1 = paintTexture(vec3(0.561, 0.427, 0.184), uv, 1.0); // Muted Antique Gold (#8f6d2f)
+    vec3 c2 = paintTexture(vec3(0.165, 0.200, 0.282), uv, 2.7); // Cinematic Slate Navy (#2a3348)
+    vec3 c3 = paintTexture(vec3(0.329, 0.267, 0.212), uv, 4.3); // Warm Sepia Umber (#544436)
+    vec3 c4 = paintTexture(vec3(0.412, 0.188, 0.180), uv, 6.1); // Muted Velvet Burgundy (#69302e)
+    vec3 c5 = paintTexture(vec3(0.110, 0.106, 0.125), uv, 8.9); // Soft Obsidian Charcoal (#1c1b20)
 
     // 4 sequential organic wave wipes across uProgress [0, 1]
     float t1 = clamp(uProgress / 0.25, 0.0, 1.0);

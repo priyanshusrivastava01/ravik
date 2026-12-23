@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { TimelineEntry } from '../data/cinemaTimeline';
 
 interface SpeedometerTimelinePageProps {
@@ -9,6 +9,9 @@ interface SpeedometerTimelinePageProps {
   onProgressChange?: (progress: number) => void;
 }
 
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
 export function SpeedometerTimelinePage({
   pageTitle,
   accentClass,
@@ -18,54 +21,159 @@ export function SpeedometerTimelinePage({
 }: SpeedometerTimelinePageProps) {
   const [scrollPosition, setScrollPosition] = useState(0);
   const posRef = useRef(0);
+  const activeIdxRef = useRef(0);
+  const animateToRef = useRef<(index: number) => void>(() => {});
+  const onProgressChangeRef = useRef(onProgressChange);
+  onProgressChangeRef.current = onProgressChange;
+
+  const maxPos = Math.max(0, entries.length - 1);
+
+  const jumpToIndex = useCallback(
+    (index: number) => {
+      const clamped = Math.min(maxPos, Math.max(0, index));
+      animateToRef.current(clamped);
+    },
+    [maxPos],
+  );
 
   useEffect(() => {
     posRef.current = 0;
+    activeIdxRef.current = 0;
     setScrollPosition(0);
+    onProgressChangeRef.current?.(0);
 
-    const maxPos = Math.max(0, entries.length - 1);
+    let rafId = 0;
+    let isAnimating = false;
+    let animStart = 0;
+    let animDuration = 680;
+    let animFrom = 0;
+    let animTo = 0;
+    let lockUntil = 0;
+    let wheelAccum = 0;
+    let lastWheelTime = 0;
 
-    const updatePos = (delta: number) => {
-      const next = Math.min(maxPos, Math.max(0, posRef.current + delta));
-      posRef.current = next;
-      setScrollPosition(next);
-      onProgressChange?.(maxPos > 0 ? next / maxPos : 0);
+    const tick = (now: number) => {
+      if (isAnimating) {
+        const t = Math.max(0, Math.min(1, (now - animStart) / animDuration));
+        const nextVal = Math.min(
+          maxPos,
+          Math.max(0, animFrom + (animTo - animFrom) * easeInOutCubic(t)),
+        );
+        posRef.current = nextVal;
+        setScrollPosition(nextVal);
+        onProgressChangeRef.current?.(maxPos > 0 ? nextVal / maxPos : 0);
+        if (t >= 1) {
+          isAnimating = false;
+          posRef.current = animTo;
+          setScrollPosition(animTo);
+          onProgressChangeRef.current?.(maxPos > 0 ? animTo / maxPos : 0);
+        }
+      }
+      rafId = requestAnimationFrame(tick);
     };
+    rafId = requestAnimationFrame(tick);
+
+    const animateTo = (index: number) => {
+      const clamped = Math.min(maxPos, Math.max(0, Math.round(index)));
+      const dist = Math.abs(clamped - posRef.current);
+      if (dist < 0.001) return;
+
+      activeIdxRef.current = clamped;
+      animFrom = posRef.current;
+      animTo = clamped;
+      animDuration = dist > 1.5 ? 820 : 680;
+      animStart = performance.now();
+      isAnimating = true;
+      lockUntil = animStart + animDuration + 140;
+      wheelAccum = 0;
+    };
+
+    const stepEntry = (direction: 1 | -1) => {
+      const now = performance.now();
+      if (now < lockUntil || isAnimating) return;
+      const nextIdx = activeIdxRef.current + direction;
+      if (nextIdx < 0 || nextIdx > maxPos) return;
+      animateTo(nextIdx);
+    };
+
+    animateToRef.current = animateTo;
 
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      updatePos(e.deltaY * 0.0025);
+      const now = performance.now();
+      if (now - lastWheelTime > 220) {
+        wheelAccum = 0;
+      }
+      lastWheelTime = now;
+
+      if (now < lockUntil || isAnimating) return;
+
+      wheelAccum += e.deltaY;
+      if (Math.abs(wheelAccum) >= 26) {
+        const dir: 1 | -1 = wheelAccum > 0 ? 1 : -1;
+        wheelAccum = 0;
+        stepEntry(dir);
+      }
     };
 
-    let lastTouchY = 0;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === 'ArrowDown' ||
+        e.key === 'PageDown' ||
+        e.key === 'ArrowRight' ||
+        e.key === ' '
+      ) {
+        e.preventDefault();
+        stepEntry(1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepEntry(-1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        animateTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        animateTo(maxPos);
+      }
+    };
+
+    let touchStartY = 0;
+    let touchSwiped = false;
     const handleTouchStart = (e: TouchEvent) => {
       if (e.touches.length > 0) {
-        lastTouchY = e.touches[0].clientY;
+        touchStartY = e.touches[0].clientY;
+        touchSwiped = false;
       }
     };
 
     const handleTouchMove = (e: TouchEvent) => {
       if (e.touches.length > 0) {
         e.preventDefault();
-        const currentY = e.touches[0].clientY;
-        const delta = (lastTouchY - currentY) * 0.008;
-        lastTouchY = currentY;
-        updatePos(delta);
+        if (touchSwiped) return;
+        const dy = touchStartY - e.touches[0].clientY;
+        if (Math.abs(dy) >= 40) {
+          touchSwiped = true;
+          stepEntry(dy > 0 ? 1 : -1);
+        }
       }
     };
 
     window.addEventListener('wheel', handleWheel, { passive: false });
+    window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('touchstart', handleTouchStart, { passive: true });
     window.addEventListener('touchmove', handleTouchMove, { passive: false });
     return () => {
+      cancelAnimationFrame(rafId);
+      animateToRef.current = () => {};
       window.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchmove', handleTouchMove);
     };
-  }, [entries.length]);
+  }, [entries.length, maxPos]);
 
-  const currentIdx = Math.min(entries.length - 1, Math.floor(scrollPosition));
-  const nextIdx = Math.min(entries.length - 1, currentIdx + 1);
+  const currentIdx = Math.max(0, Math.min(entries.length - 1, Math.floor(scrollPosition)));
+  const nextIdx = Math.max(0, Math.min(entries.length - 1, currentIdx + 1));
   const fraction = scrollPosition - currentIdx;
 
   const current = entries[currentIdx];
@@ -86,49 +194,119 @@ export function SpeedometerTimelinePage({
       ? 1 - fraction * 2
       : (fraction - 0.5) * 2;
 
+  const overallProgress = maxPos > 0 ? Math.min(1, Math.max(0, scrollPosition / maxPos)) : 0;
+  const decadeLabel = `${activeItem.year.slice(0, 3)}0s`;
+
+  const displayTitle = activeItem.subtitle.startsWith('HINDI CINEMA')
+    ? 'BOLLYWOOD'
+    : activeItem.subtitle.startsWith('BHOJPURI CINEMA')
+      ? 'BHOJPURI'
+      : activeItem.subtitle.startsWith('SOUTH INDIAN CINEMA')
+        ? 'SOUTH INDIAN'
+        : pageTitle;
+
   return (
-    <div
-      className={`relative h-screen w-full overflow-hidden ${bgClass} text-white`}
-    >
-      <div className="flex h-screen w-full flex-col justify-between overflow-hidden px-6 py-8 md:px-14">
-        {/* Top-left Back Arrow (no text) & Page Title */}
-        <header className="z-20 flex items-center justify-between drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+    <div className={`relative h-screen w-full overflow-hidden ${bgClass} text-white`}>
+      {/* Subtle atmospheric vignette for depth around the 3D background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[1]"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.52) 100%)',
+        }}
+      />
+
+      {/* Giant Outlined Year Watermark for Cinema (matches Politics style) */}
+      {pageTitle === 'CINEMA' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[2] flex items-center justify-center overflow-hidden"
+          style={{
+            transform: `translateX(${(0.5 - overallProgress) * 140}px)`,
+            transition: 'transform 200ms ease-out',
+          }}
+        >
+          <span
+            className="font-black leading-none tracking-tighter text-[28vw] select-none"
+            style={{
+              color: 'transparent',
+              WebkitTextStroke: '1.5px rgba(251, 191, 36, 0.16)',
+            }}
+          >
+            {activeItem.year}
+          </span>
+        </div>
+      )}
+
+      <div className="relative z-10 flex h-screen w-full flex-col justify-between overflow-hidden px-5 py-5 md:px-12 md:py-7">
+        {/* Enhanced Top Navigation & Progress Bar */}
+        <header className="z-20 flex items-center justify-between gap-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
           <a
             href="#/"
-            aria-label="Back"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/30 text-base text-white backdrop-blur-sm transition hover:border-amber-400 hover:text-amber-400"
+            aria-label="Back to Home"
+            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/40 px-3.5 py-1.5 text-xs font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-sm transition hover:border-amber-400 hover:text-amber-400"
           >
-            ←
+            <span className="text-sm leading-none">←</span>
+            <span className="hidden sm:inline">Home</span>
           </a>
-          <span className={`text-xs font-bold tracking-[0.35em] uppercase ${accentClass}`}>
-            {activeItem.subtitle.startsWith('HINDI CINEMA')
-              ? 'BOLLYWOOD'
-              : activeItem.subtitle.startsWith('BHOJPURI CINEMA')
-                ? 'BHOJPURI'
-                : activeItem.subtitle.startsWith('SOUTH INDIAN CINEMA')
-                  ? 'SOUTH INDIAN'
-                  : pageTitle}
+
+          {/* Center Progress Indicator */}
+          <div className="hidden flex-1 max-w-xs items-center gap-3 sm:flex">
+            <span className={`font-mono text-[11px] font-bold tracking-[0.18em] ${accentClass}`}>
+              {String(activeIdx + 1).padStart(2, '0')}
+            </span>
+            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/15">
+              <div
+                className="h-full origin-left bg-white transition-transform duration-150 ease-out"
+                style={{ transform: `scaleX(${overallProgress})` }}
+              />
+            </div>
+            <span className="font-mono text-[11px] tracking-[0.18em] text-white/55">
+              {String(entries.length).padStart(2, '0')}
+            </span>
+          </div>
+
+          <span
+            className={`inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-1.5 text-[11px] font-bold tracking-[0.3em] uppercase backdrop-blur-sm ${accentClass}`}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-current" />
+            <span>{displayTitle}</span>
           </span>
         </header>
 
-        {/* Split-Screen Stage (fixed Left & Right columns, no order swapping) */}
-        <div className="my-auto grid w-full grid-cols-1 items-center gap-8 md:grid-cols-12">
-          {/* YEAR SIDE */}
+        {/* Split-Screen Editorial Stage (stacked cleanly on mobile, side-by-side on desktop) */}
+        <div className="my-auto grid w-full grid-cols-1 items-center gap-3 md:grid-cols-12 md:gap-8">
+          {/* YEAR & CHAPTER CONTEXT SIDE */}
           <div
-            className={`flex items-center justify-center md:col-span-5 ${activeSwapped ? 'md:col-start-8 md:justify-end' : 'md:col-start-1 md:justify-start'
-              }`}
-            style={{ gridRow: 1, opacity: activeOpacity }}
+            className={`flex flex-col items-center md:row-start-1 md:col-span-5 ${
+              activeSwapped
+                ? 'md:col-start-8 md:items-end md:text-right'
+                : 'md:col-start-1 md:items-start md:text-left'
+            }`}
+            style={{ opacity: activeOpacity }}
           >
+            <div className="flex items-center gap-2.5 text-[10px] font-bold tracking-[0.26em] text-white/65 uppercase">
+              <span className={accentClass}>
+                Chapter {String(activeIdx + 1).padStart(2, '0')} /{' '}
+                {String(entries.length).padStart(2, '0')}
+              </span>
+              <span aria-hidden="true">•</span>
+              <span>{decadeLabel}</span>
+            </div>
+
             <div
               style={{ fontFamily: '"Mako Kaiju", sans-serif' }}
-              className="flex items-center text-7xl leading-none font-black tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] select-none sm:text-8xl lg:text-9xl"
+              className="mt-1 flex items-center text-5xl leading-none font-black tracking-tight drop-shadow-[0_8px_28px_rgba(0,0,0,0.85)] select-none sm:text-7xl md:mt-2 lg:text-[9.5rem]"
             >
               <span className="text-white">{activeItem.year.slice(0, 3)}</span>
               <span className="relative inline-block h-[1em] w-[0.7em] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]">
                 <span
                   className={`absolute inset-0 flex items-center justify-center ${accentClass}`}
                   style={{
-                    transform: sameDecade ? `translateY(${-fraction * 100}%)` : 'translateY(0%)',
+                    transform: sameDecade
+                      ? `translateY(${-fraction * 100}%)`
+                      : 'translateY(0%)',
                     opacity: sameDecade ? Math.max(0, 1 - fraction * 1.2) : 1,
                   }}
                 >
@@ -147,81 +325,109 @@ export function SpeedometerTimelinePage({
                 )}
               </span>
             </div>
+
+            {/* Subtle subtitle + Prev/Next Controls */}
+            <p className="mt-1.5 max-w-xs font-serif text-xs italic text-white/80 md:mt-3 md:text-sm">
+              {activeItem.subtitle}
+            </p>
+
+            <div className="mt-2.5 flex items-center gap-2.5 md:mt-5">
+              <button
+                type="button"
+                onClick={() => jumpToIndex(Math.max(0, activeIdx - 1))}
+                disabled={activeIdx === 0}
+                aria-label="Previous milestone"
+                className="cursor-pointer rounded-full border border-white/25 bg-black/40 px-4 py-1.5 text-[10px] font-bold tracking-[0.2em] text-white uppercase backdrop-blur-sm transition hover:border-white/60 disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                ← Prev
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpToIndex(Math.min(maxPos, activeIdx + 1))}
+                disabled={activeIdx === maxPos}
+                aria-label="Next milestone"
+                className={`cursor-pointer rounded-full border border-white/25 bg-black/40 px-4 py-1.5 text-[10px] font-bold tracking-[0.2em] uppercase backdrop-blur-sm transition hover:border-white/60 disabled:cursor-not-allowed disabled:opacity-35 ${accentClass}`}
+              >
+                Next →
+              </button>
+            </div>
           </div>
 
-          {/* PHOTO & DESCRIPTION SIDE: Each decade renders strictly on its own side */}
+          {/* PHOTO & STORY SIDE */}
           <div
-            className={`relative h-[78vh] w-full overflow-hidden md:col-span-7 ${activeSwapped ? 'md:col-start-1' : 'md:col-start-6'
-              }`}
-            style={{ gridRow: 1 }}
+            className={`relative h-[50vh] w-full overflow-hidden sm:h-[62vh] md:row-start-1 md:col-span-7 md:h-[72vh] ${
+              activeSwapped ? 'md:col-start-1' : 'md:col-start-6'
+            }`}
           >
             {(sameDecade
               ? [
-                { item: current, idx: currentIdx, y: -fraction * 100, opacity: 1 - fraction },
-                ...(currentIdx !== nextIdx
-                  ? [{ item: next, idx: nextIdx, y: (1 - fraction) * 100, opacity: fraction }]
-                  : []),
-              ]
-              : [
-                { item: activeItem, idx: activeIdx, y: 0, opacity: activeOpacity },
-              ]
+                  { item: current, idx: currentIdx, y: -fraction * 100, opacity: 1 - fraction },
+                  ...(currentIdx !== nextIdx
+                    ? [
+                        {
+                          item: next,
+                          idx: nextIdx,
+                          y: (1 - fraction) * 100,
+                          opacity: fraction,
+                        },
+                      ]
+                    : []),
+                ]
+              : [{ item: activeItem, idx: activeIdx, y: 0, opacity: activeOpacity }]
             ).map(({ item, idx, y, opacity }) => {
               const alignClass =
                 idx % 3 === 0
-                  ? 'text-left'
+                  ? 'text-center md:text-left'
                   : idx % 3 === 1
                     ? 'text-center'
-                    : 'text-right';
+                    : 'text-center md:text-right';
 
               return (
                 <div
                   key={item.year + item.title}
-                  className="absolute inset-0 flex flex-col justify-center gap-5"
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-1"
                   style={{
                     transform: `translateY(${y}%)`,
                     opacity,
                   }}
                 >
-                  {/* Standalone Borderless Photo with Varied Dimensions */}
-                  <div
-                    className="mx-auto h-[44vh] max-h-[54vh] max-w-full overflow-hidden sm:h-[52vh]"
-                    style={{
-                      aspectRatio: ['4 / 5', '16 / 10', '3 / 4', '5 / 4', '1 / 1'][
-                        idx % 5
-                      ],
-                    }}
-                  >
+                  {/* Framed Editorial Photo */}
+                  <div className="mx-auto w-fit max-w-full overflow-hidden rounded-2xl border border-white/15 bg-black/45 p-1.5 shadow-[0_24px_64px_rgba(0,0,0,0.7)] md:p-2">
                     {item.secondaryImageUrl ? (
-                      <div className="grid h-full w-full grid-cols-2 gap-2">
+                      <div className="grid max-w-full grid-cols-2 gap-1.5">
                         <img
                           src={item.imageUrl}
                           alt={item.title}
-                          className="h-full w-full object-contain"
+                          className="block max-h-[25vh] w-auto max-w-full rounded-xl object-contain sm:max-h-[34vh] md:max-h-[42vh]"
                         />
                         <img
                           src={item.secondaryImageUrl}
                           alt={`${item.title} 2`}
-                          className="h-full w-full object-contain"
+                          className="block max-h-[25vh] w-auto max-w-full rounded-xl object-contain sm:max-h-[34vh] md:max-h-[42vh]"
                         />
                       </div>
                     ) : (
                       <img
                         src={item.imageUrl}
                         alt={item.title}
-                        className="h-full w-full object-contain"
+                        className="block max-h-[25vh] w-auto max-w-full rounded-xl object-contain sm:max-h-[34vh] md:max-h-[42vh]"
                       />
                     )}
                   </div>
 
-                  {/* Separate Description Block with Alternating Alignment */}
-                  <div className={`px-1 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] ${alignClass}`}>
-                    <span className={`text-xs font-bold tracking-widest uppercase ${accentClass}`}>
+                  {/* Translucent Editorial Story Card */}
+                  <div
+                    className={`w-full max-w-xl rounded-xl border border-white/12 bg-black/50 px-5 py-3.5 shadow-[0_14px_36px_rgba(0,0,0,0.55)] backdrop-blur-sm ${alignClass}`}
+                  >
+                    <span
+                      className={`text-[10px] font-bold tracking-[0.22em] uppercase ${accentClass}`}
+                    >
                       {item.year} • {item.subtitle}
                     </span>
-                    <h2 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
+                    <h2 className="mt-1 font-serif text-xl font-bold text-white sm:text-2xl">
                       {item.title}
                     </h2>
-                    <p className="mt-2 text-sm font-semibold leading-relaxed text-white sm:text-base">
+                    <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:text-sm">
                       {item.description}
                     </p>
                   </div>
@@ -231,7 +437,38 @@ export function SpeedometerTimelinePage({
           </div>
         </div>
 
-        <div />
+        {/* Interactive Bottom Timeline Scrubber Rail */}
+        <footer className="z-20 flex items-center justify-between gap-4 border-t border-white/10 pt-3">
+          <div className="flex flex-1 items-center gap-1.5 overflow-x-auto pb-0.5 sm:gap-2.5">
+            {entries.map((entry, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <button
+                  key={`dot-${entry.year}-${entry.title}`}
+                  type="button"
+                  onClick={() => jumpToIndex(idx)}
+                  title={`${entry.year} — ${entry.title}`}
+                  className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] uppercase transition ${
+                    isActive
+                      ? `border border-white/35 bg-white/15 text-white`
+                      : 'text-white/45 hover:bg-white/10 hover:text-white/85'
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isActive ? 'bg-amber-400' : 'bg-white/30'
+                    }`}
+                  />
+                  <span>{entry.year}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="hidden shrink-0 text-[10px] font-semibold tracking-[0.24em] text-white/50 uppercase lg:inline">
+            Scroll · Keys · Click Year
+          </span>
+        </footer>
       </div>
     </div>
   );
