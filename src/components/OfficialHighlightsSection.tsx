@@ -67,6 +67,8 @@ export function CinemaHonorsPage() {
               <img
                 src="/images/cinema-award.webp"
                 alt="Cinema Award"
+                loading="lazy"
+                decoding="async"
                 className="h-auto max-h-44 w-full object-contain"
               />
             </div>
@@ -74,6 +76,8 @@ export function CinemaHonorsPage() {
               <img
                 src="/images/cinema-highlight.webp"
                 alt="Filmography Highlight"
+                loading="lazy"
+                decoding="async"
                 className="h-auto max-h-44 w-full object-contain"
               />
             </div>
@@ -159,6 +163,8 @@ export function PublicServicePage() {
             <img
               src="/images/khel-mahakumbh.webp"
               alt="Saansad Khel Mahakumbh"
+              loading="lazy"
+              decoding="async"
               className="h-auto max-h-44 w-full object-contain"
             />
           </div>
@@ -166,6 +172,8 @@ export function PublicServicePage() {
             <img
               src="/images/gorakhpur-initiative.webp"
               alt="Gorakhpur Initiative"
+              loading="lazy"
+              decoding="async"
               className="h-auto max-h-44 w-full object-contain"
             />
           </div>
@@ -292,6 +300,8 @@ export function OfficialContactPage() {
               <img
                 src="/images/official-portrait.webp"
                 alt="Ravi Kishan Official Portrait"
+                loading="lazy"
+                decoding="async"
                 className="h-auto max-h-36 w-full object-contain"
               />
             </div>

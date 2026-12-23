@@ -1,13 +1,33 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { EditorialHeroExperience } from './components/EditorialHeroExperience';
-import { PoliticsScrollBackground } from './components/PoliticsScrollBackground';
-import { TheatricalStageScene } from './components/TheatricalStageScene';
-import { WindCloudTransition } from './components/WindCloudTransition';
+
+const PoliticsScrollBackground = lazy(() =>
+  import('./components/PoliticsScrollBackground').then((m) => ({
+    default: m.PoliticsScrollBackground,
+  })),
+);
+const TheatricalStageScene = lazy(() =>
+  import('./components/TheatricalStageScene').then((m) => ({
+    default: m.TheatricalStageScene,
+  })),
+);
+const WindCloudTransition = lazy(() =>
+  import('./components/WindCloudTransition').then((m) => ({
+    default: m.WindCloudTransition,
+  })),
+);
+const SpeedometerTimelinePage = lazy(() =>
+  import('./sections/SpeedometerTimelinePage').then((m) => ({
+    default: m.SpeedometerTimelinePage,
+  })),
+);
+const StoryPage = lazy(() =>
+  import('./sections/StoryPage').then((m) => ({ default: m.StoryPage })),
+);
+
 import { cinemaTimeline } from './data/cinemaTimeline';
 import { personalTimeline } from './data/personalTimeline';
 import { politicsTimeline } from './data/politicsTimeline';
-import { SpeedometerTimelinePage } from './sections/SpeedometerTimelinePage';
-import { StoryPage } from './sections/StoryPage';
 
 type Route =
   | { type: 'home' }
@@ -71,60 +91,70 @@ export function App() {
 
 
   if (route.type === 'story') {
-    return <StoryPage slug={route.slug} />;
+    return (
+      <Suspense fallback={null}>
+        <StoryPage slug={route.slug} />
+      </Suspense>
+    );
   }
 
   if (route.type === 'cinema') {
     return (
-      <main className="relative h-screen w-full overflow-hidden bg-[#090807]">
-        <TheatricalStageScene
-          progress={pageProgress}
-          className="pointer-events-none fixed inset-0 z-0 h-full w-full"
-        />
-        <SpeedometerTimelinePage
-          pageTitle="CINEMA"
-          accentClass="text-amber-400"
-          bgClass="bg-transparent"
-          entries={[...cinemaTimeline].reverse()}
-          onProgressChange={setPageProgress}
-        />
-      </main>
+      <Suspense fallback={null}>
+        <main className="relative h-screen w-full overflow-hidden bg-[#090807]">
+          <TheatricalStageScene
+            progress={pageProgress}
+            className="pointer-events-none fixed inset-0 z-0 h-full w-full"
+          />
+          <SpeedometerTimelinePage
+            pageTitle="CINEMA"
+            accentClass="text-amber-400"
+            bgClass="bg-transparent"
+            entries={[...cinemaTimeline].reverse()}
+            onProgressChange={setPageProgress}
+          />
+        </main>
+      </Suspense>
     );
   }
 
   if (route.type === 'politics') {
     return (
-      <main className="relative w-full overflow-x-clip bg-[#141115]">
-        <PoliticsScrollBackground progress={pageProgress} />
-        <SpeedometerTimelinePage
-          pageTitle="POLITICS"
-          accentClass="text-orange-400"
-          bgClass="bg-transparent"
-          entries={[...politicsTimeline].reverse()}
-          onProgressChange={setPageProgress}
-        />
-      </main>
+      <Suspense fallback={null}>
+        <main className="relative w-full overflow-x-clip bg-[#141115]">
+          <PoliticsScrollBackground progress={pageProgress} />
+          <SpeedometerTimelinePage
+            pageTitle="POLITICS"
+            accentClass="text-orange-400"
+            bgClass="bg-transparent"
+            entries={[...politicsTimeline].reverse()}
+            onProgressChange={setPageProgress}
+          />
+        </main>
+      </Suspense>
     );
   }
 
   if (route.type === 'personal') {
     return (
-      <main className="relative w-full overflow-x-clip bg-zinc-950">
-        <WindCloudTransition
-          progress={pageProgress}
-          vertical
-          color={[0.04, 0.22, 0.18]}
-          nextColor={[0.05, 0.05, 0.08]}
-          className="pointer-events-none fixed inset-0 z-0 h-full w-full"
-        />
-        <SpeedometerTimelinePage
-          pageTitle="PERSONAL"
-          accentClass="text-amber-300"
-          bgClass="bg-transparent"
-          entries={personalTimeline}
-          onProgressChange={setPageProgress}
-        />
-      </main>
+      <Suspense fallback={null}>
+        <main className="relative w-full overflow-x-clip bg-zinc-950">
+          <WindCloudTransition
+            progress={pageProgress}
+            vertical
+            color={[0.04, 0.22, 0.18]}
+            nextColor={[0.05, 0.05, 0.08]}
+            className="pointer-events-none fixed inset-0 z-0 h-full w-full"
+          />
+          <SpeedometerTimelinePage
+            pageTitle="PERSONAL"
+            accentClass="text-amber-300"
+            bgClass="bg-transparent"
+            entries={personalTimeline}
+            onProgressChange={setPageProgress}
+          />
+        </main>
+      </Suspense>
     );
   }
 

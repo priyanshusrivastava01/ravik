@@ -1,11 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
-import { FannedBooksShowcase } from './FannedBooksShowcase';
-import { GlimpsesSection } from './GlimpsesSection';
-import {
-  CinemaHonorsPage,
-  PublicServicePage,
-  OfficialContactPage,
-} from './OfficialHighlightsSection';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+
+const FannedBooksShowcase = lazy(() =>
+  import('./FannedBooksShowcase').then((m) => ({
+    default: m.FannedBooksShowcase,
+  })),
+);
+const CompleteShelfSection = lazy(() =>
+  import('./CompleteShelfSection').then((m) => ({
+    default: m.CompleteShelfSection,
+  })),
+);
+const GlimpsesSection = lazy(() =>
+  import('./GlimpsesSection').then((m) => ({ default: m.GlimpsesSection })),
+);
+const CinemaHonorsPage = lazy(() =>
+  import('./OfficialHighlightsSection').then((m) => ({
+    default: m.CinemaHonorsPage,
+  })),
+);
+const PublicServicePage = lazy(() =>
+  import('./OfficialHighlightsSection').then((m) => ({
+    default: m.PublicServicePage,
+  })),
+);
+const OfficialContactPage = lazy(() =>
+  import('./OfficialHighlightsSection').then((m) => ({
+    default: m.OfficialContactPage,
+  })),
+);
 
 const CHAPTERS = [
   { label: 'CINEMA', years: '1992 – Present', hash: '#/cinema' },
@@ -30,6 +52,13 @@ export function EditorialHeroExperience() {
 
   const targetProgress = useRef(progress);
   const currentProgress = useRef(progress);
+
+  const handleShelfScroll = useCallback((deltaY: number) => {
+    targetProgress.current = Math.min(
+      2.51,
+      Math.max(0, targetProgress.current + deltaY * 0.0008),
+    );
+  }, []);
 
   useEffect(() => {
     sessionStorage.setItem('rk_entered', entered ? '1' : '0');
@@ -64,7 +93,7 @@ export function EditorialHeroExperience() {
   useEffect(() => {
     if (!entered) return;
 
-    const snapPoints = [1.48, 1.72, 1.98, 2.25];
+    const snapPoints = [1.52, 1.74, 1.98, 2.24, 2.51];
     let rafId = 0;
     const animate = () => {
       const diff = targetProgress.current - currentProgress.current;
@@ -87,7 +116,7 @@ export function EditorialHeroExperience() {
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      targetProgress.current = Math.min(2.25, Math.max(0, targetProgress.current + e.deltaY * 0.0008));
+      targetProgress.current = Math.min(2.51, Math.max(0, targetProgress.current + e.deltaY * 0.0008));
     };
 
     let lastTouchY = 0;
@@ -103,14 +132,14 @@ export function EditorialHeroExperience() {
         const y = e.touches[0].clientY;
         const delta = (lastTouchY - y) * 0.0015;
         lastTouchY = y;
-        targetProgress.current = Math.min(2.25, Math.max(0, targetProgress.current + delta));
+        targetProgress.current = Math.min(2.51, Math.max(0, targetProgress.current + delta));
       }
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
         e.preventDefault();
-        targetProgress.current = Math.min(2.25, targetProgress.current + 0.18);
+        targetProgress.current = Math.min(2.51, targetProgress.current + 0.18);
       } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
         e.preventDefault();
         targetProgress.current = Math.max(0, targetProgress.current - 0.18);
@@ -134,7 +163,7 @@ export function EditorialHeroExperience() {
   // Pre-ENTER screen
   if (!entered) {
     return (
-      <div className="relative flex h-screen w-screen items-center justify-center overflow-hidden bg-[#2A5CA8] select-none">
+      <main className="relative flex h-screen w-screen items-center justify-center overflow-hidden bg-[#2A5CA8] select-none">
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-95">
           <span className="font-black tracking-[-0.08em] text-[#F0EEE6] text-[42vw] leading-none italic">
             RK
@@ -145,6 +174,10 @@ export function EditorialHeroExperience() {
           <img
             src="/images/portrait.webp"
             alt="Ravi Kishan"
+            width={1024}
+            height={1024}
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-auto max-w-[85vw] object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
             style={{
               maskImage: 'linear-gradient(to bottom, black 75%, transparent 100%)',
@@ -171,7 +204,7 @@ export function EditorialHeroExperience() {
             </button>
           )}
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -186,15 +219,16 @@ export function EditorialHeroExperience() {
   const personalReveal = remap(progress, 0.90, 0.96);
   const bioReveal = remap(progress, 0.95, 1.0);
   const showcaseReveal = remap(progress, 1.05, 1.25);
-  const nextPageReveal = remap(progress, 1.32, 1.48);
-  const cinemaHonorsReveal = remap(progress, 1.50, 1.72);
-  const publicServiceReveal = remap(progress, 1.75, 1.98);
-  const officialContactReveal = remap(progress, 2.02, 2.25);
+  const shelfReveal = remap(progress, 1.32, 1.52);
+  const nextPageReveal = remap(progress, 1.58, 1.74);
+  const cinemaHonorsReveal = remap(progress, 1.76, 1.98);
+  const publicServiceReveal = remap(progress, 2.01, 2.24);
+  const officialContactReveal = remap(progress, 2.28, 2.51);
 
   const isBlueText = creamMix < 0.5;
 
   return (
-    <div
+    <main
       className="relative h-screen w-screen overflow-hidden select-none"
       style={{
         backgroundColor: creamMix < 0.5 ? '#2A5CA8' : '#F0EEE6',
@@ -391,19 +425,39 @@ export function EditorialHeroExperience() {
       </div>
 
       {/* PHASE C (1.05 - 1.25): Separate Full-Screen 3D Fanned-Book Section */}
-      {/* PHASE C (1.05 - 1.25): Separate Full-Screen 3D Fanned-Book Section */}
       <section
         className="absolute inset-0 z-30 flex items-center justify-center pt-12"
         style={{
-          opacity: showcaseReveal * (1 - nextPageReveal),
-          transform: `translateY(${(1 - showcaseReveal) * 40 - nextPageReveal * 60}px)`,
-          pointerEvents: showcaseReveal > 0.5 && nextPageReveal < 0.5 ? 'auto' : 'none',
+          opacity: showcaseReveal * (1 - shelfReveal),
+          visibility: showcaseReveal > 0.01 && shelfReveal < 0.99 ? 'visible' : 'hidden',
+          transform: `translateY(${(1 - showcaseReveal) * 40 - shelfReveal * 60}px)`,
+          pointerEvents: showcaseReveal > 0.5 && shelfReveal < 0.5 ? 'auto' : 'none',
         }}
       >
-        <FannedBooksShowcase
-          isActive={showcaseReveal > 0.5 && nextPageReveal < 0.5}
-          scrollProgress={showcaseReveal}
-        />
+        <Suspense fallback={null}>
+          <FannedBooksShowcase
+            isActive={showcaseReveal > 0.5 && shelfReveal < 0.5}
+            scrollProgress={showcaseReveal}
+          />
+        </Suspense>
+      </section>
+
+      {/* PHASE C2: Working Volumes bookshelf (from ThreeUI) */}
+      <section
+        className="fixed inset-0 z-[35] h-screen w-screen"
+        style={{
+          opacity: shelfReveal * (1 - nextPageReveal),
+          visibility: shelfReveal > 0.01 && nextPageReveal < 0.99 ? 'visible' : 'hidden',
+          pointerEvents: shelfReveal > 0.5 && nextPageReveal < 0.5 ? 'auto' : 'none',
+        }}
+      >
+        <Suspense fallback={null}>
+          <CompleteShelfSection
+            active={shelfReveal > 0.5 && nextPageReveal < 0.5}
+            visible={shelfReveal > 0.01 && nextPageReveal < 0.99}
+            onScroll={handleShelfScroll}
+          />
+        </Suspense>
       </section>
 
       {/* PHASE D (1.32 - 1.48): Light Blue Glimpses Page */}
@@ -415,7 +469,9 @@ export function EditorialHeroExperience() {
           pointerEvents: nextPageReveal > 0.5 && cinemaHonorsReveal < 0.5 ? 'auto' : 'none',
         }}
       >
-        <GlimpsesSection active={nextPageReveal > 0.35} />
+        <Suspense fallback={null}>
+          <GlimpsesSection active={nextPageReveal > 0.35} />
+        </Suspense>
       </section>
 
       {/* PHASE E (1.50 - 1.72): Cinema & Honors (slides in from right + subtle scale) */}
@@ -427,7 +483,9 @@ export function EditorialHeroExperience() {
           pointerEvents: cinemaHonorsReveal > 0.5 && publicServiceReveal < 0.5 ? 'auto' : 'none',
         }}
       >
-        <CinemaHonorsPage />
+        <Suspense fallback={null}>
+          <CinemaHonorsPage />
+        </Suspense>
       </section>
 
       {/* PHASE F (1.75 - 1.98): Public Service & Initiatives (curtain clip-path reveal) */}
@@ -439,7 +497,9 @@ export function EditorialHeroExperience() {
           pointerEvents: publicServiceReveal > 0.5 && officialContactReveal < 0.5 ? 'auto' : 'none',
         }}
       >
-        <PublicServicePage />
+        <Suspense fallback={null}>
+          <PublicServicePage />
+        </Suspense>
       </section>
 
       {/* PHASE G (2.02 - 2.25): Official Offices & Contact (zoom-in depth reveal) */}
@@ -451,9 +511,11 @@ export function EditorialHeroExperience() {
           pointerEvents: officialContactReveal > 0.5 ? 'auto' : 'none',
         }}
       >
-        <OfficialContactPage />
+        <Suspense fallback={null}>
+          <OfficialContactPage />
+        </Suspense>
       </section>
-    </div>
+    </main>
   );
 }
 
